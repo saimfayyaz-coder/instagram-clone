@@ -20,6 +20,18 @@ module.exports = {
         addFileAttribute: 'true',
       },
     ],
+    // Self-contained HTML report (artifacts/e2e-report.html) for local and downloadable CI review
+    [
+      'jest-html-reporters',
+      {
+        publicPath: 'artifacts',
+        filename: 'e2e-report.html',
+        pageTitle: 'Instagram E2E Report',
+        inlineSource: true,
+        expand: true,
+        openReport: false,
+      },
+    ],
   ],
   testEnvironment: 'detox/runners/jest/testEnvironment',
   verbose: true,
