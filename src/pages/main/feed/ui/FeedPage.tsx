@@ -7,9 +7,12 @@ import { MainStackParamList } from '@/shared/types';
 import { Post } from '@/entities/post';
 import { FeedWidget } from '@/widgets/feed';
 import { PostUploadBanner } from '@/features/create-post';
+import { CommentsSheet, useCommentsSheet } from '@/widgets/comments-sheet';
+import { CommentAuthor } from '@/entities/comment';
 
 export const FeedPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
+  const { openComments, commentsSheetProps } = useCommentsSheet();
 
   const handleNotifications = useCallback(() => {
     // Notifications action
@@ -20,6 +23,16 @@ export const FeedPage: React.FC = () => {
       navigation.navigate(MAIN_ROUTES.USER_PROFILE, {
         userId: post.author.id,
         username: post.author.username,
+      });
+    },
+    [navigation],
+  );
+
+  const handlePressCommentAuthor = useCallback(
+    (author: CommentAuthor) => {
+      navigation.navigate(MAIN_ROUTES.USER_PROFILE, {
+        userId: author.id,
+        username: author.username,
       });
     },
     [navigation],
@@ -52,7 +65,12 @@ export const FeedPage: React.FC = () => {
   return (
     <Screen header={header}>
       <PostUploadBanner />
-      <FeedWidget onPressAuthor={handlePressAuthor} onFindPeople={handleFindPeople} />
+      <FeedWidget
+        onPressAuthor={handlePressAuthor}
+        onPressComment={openComments}
+        onFindPeople={handleFindPeople}
+      />
+      <CommentsSheet {...commentsSheetProps} onPressAuthor={handlePressCommentAuthor} />
     </Screen>
   );
 };

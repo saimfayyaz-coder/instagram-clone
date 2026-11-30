@@ -11,11 +11,12 @@ import { useFeed } from '../model/useFeed';
 
 export interface FeedWidgetProps {
   onPressAuthor?: (post: Post) => void;
+  onPressComment?: (post: Post) => void;
   // Shown on an empty feed, e.g. to open search
   onFindPeople?: () => void;
 }
 
-export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onFindPeople }) => {
+export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onPressComment, onFindPeople }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const {
@@ -38,9 +39,10 @@ export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onFindPeo
         onToggleLike={toggleLike}
         onToggleSave={toggleSave}
         onPressAuthor={onPressAuthor}
+        onPressComment={onPressComment}
       />
     ),
-    [onPressAuthor, toggleLike, toggleSave],
+    [onPressAuthor, onPressComment, toggleLike, toggleSave],
   );
 
   const renderEmpty = useCallback(() => {

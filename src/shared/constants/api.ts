@@ -21,6 +21,13 @@ export const API_ERROR_CODES = {
   SERVER_ERROR: 'SERVER_ERROR',
   VALIDATION_FAILED: 'VALIDATION_FAILED',
   POST_NOT_FOUND: 'POST_NOT_FOUND',
+  COMMENT_NOT_FOUND: 'COMMENT_NOT_FOUND',
+  COMMENT_REQUIRED: 'COMMENT_REQUIRED',
+  COMMENT_TOO_LONG: 'COMMENT_TOO_LONG',
+  COMMENTS_DISABLED: 'COMMENTS_DISABLED',
+  TOO_MANY_MENTIONS: 'TOO_MANY_MENTIONS',
+  RATE_LIMITED: 'RATE_LIMITED',
+  FORBIDDEN: 'FORBIDDEN',
   MEDIA_NOT_FOUND: 'MEDIA_NOT_FOUND',
   UNKNOWN: 'UNKNOWN',
 } as const;
@@ -87,6 +94,8 @@ export const API_ENDPOINTS = {
     FEED: '/posts/feed',
     BY_ID: (postId: string) => `/posts/${postId}`,
     LIKE: (postId: string) => `/posts/${postId}/like`,
+    COMMENTS: (postId: string) => `/posts/${postId}/comments`,
+    COMMENT: (postId: string, commentId: string) => `/posts/${postId}/comments/${commentId}`,
   },
   MEDIA: {
     POST_IMAGES: '/media/images',

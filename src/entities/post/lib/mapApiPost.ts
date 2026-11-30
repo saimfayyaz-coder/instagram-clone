@@ -14,6 +14,7 @@ export const mapApiPost = (post: ApiPost): Post => ({
   caption: post.caption,
   likeCount: post.likeCount,
   commentCount: post.commentCount,
+  commentsDisabled: post.commentsDisabled,
   createdAt: post.createdAt,
   isLiked: post.isLiked,
   isSaved: post.isSaved,

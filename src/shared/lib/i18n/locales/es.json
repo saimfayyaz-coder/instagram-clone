@@ -194,7 +194,11 @@
     "FILE_TOO_LARGE": "Esta foto es demasiado grande.",
     "UPLOAD_FAILED": "No se pudo subir la foto. Inténtalo de nuevo.",
     "RATE_LIMITED": "Lo estás haciendo con demasiada frecuencia. Inténtalo más tarde.",
-    "CANNOT_FOLLOW_SELF": "No puedes seguirte a ti mismo."
+    "CANNOT_FOLLOW_SELF": "No puedes seguirte a ti mismo.",
+    "COMMENT_NOT_FOUND": "Este comentario ya no está disponible.",
+    "COMMENT_REQUIRED": "Escribe un comentario primero.",
+    "COMMENT_TOO_LONG": "El comentario es demasiado largo.",
+    "COMMENTS_DISABLED": "Los comentarios están desactivados en esta publicación."
   },
   "mediaPicker": {
     "profileTitle": "Nueva foto de perfil",
@@ -216,7 +220,6 @@
   "feed": {
     "likes_one": "{{value}} Me gusta",
     "likes_other": "{{value}} Me gusta",
-    "viewAllComments": "Ver los {{value}} comentarios",
     "more": "más",
     "like": "Me gusta",
     "unlike": "Ya no me gusta",
@@ -225,7 +228,8 @@
     "allCaughtUp": "Ya estás al día",
     "emptyTitle": "Te damos la bienvenida a Instagram",
     "emptySubtitle": "Sigue a personas para ver sus fotos aquí.",
-    "findPeople": "Buscar personas"
+    "findPeople": "Buscar personas",
+    "comment": "Comentar"
   },
   "time": {
     "justNow": "Justo ahora",
@@ -244,6 +248,20 @@
     "deleted": "Publicación eliminada.",
     "deleteFailedTitle": "No se pudo eliminar la publicación",
     "loadFailed": "No se pudieron cargar las publicaciones."
+  },
+  "comments": {
+    "title": "Comentarios",
+    "placeholder": "Añade un comentario...",
+    "post": "Publicar",
+    "posting": "Publicando...",
+    "emptyTitle": "Aún no hay comentarios",
+    "emptySubtitle": "Inicia la conversación.",
+    "disabled": "Los comentarios de esta publicación están desactivados.",
+    "loadFailed": "No se pudieron cargar los comentarios.",
+    "delete": "Eliminar",
+    "deleteConfirmTitle": "¿Eliminar comentario?",
+    "deleteConfirmMessage": "Este comentario se eliminará para todos.",
+    "counter": "{{value}}/{{max}}"
   },
   "createPost": {
     "title": "Nueva publicación",
