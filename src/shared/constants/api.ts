@@ -86,6 +86,7 @@ export const API_ENDPOINTS = {
     CREATE: '/posts',
     FEED: '/posts/feed',
     BY_ID: (postId: string) => `/posts/${postId}`,
+    LIKE: (postId: string) => `/posts/${postId}/like`,
   },
   MEDIA: {
     POST_IMAGES: '/media/images',

@@ -214,7 +214,8 @@
     "cropFailed": "Impossible d'utiliser cette photo. Essayez-en une autre."
   },
   "feed": {
-    "likes": "{{value}} J’aime",
+    "likes_one": "{{value}} J’aime",
+    "likes_other": "{{value}} J’aime",
     "viewAllComments": "Afficher les {{value}} commentaires",
     "more": "plus",
     "like": "J’aime",
