@@ -11,6 +11,9 @@ export const config = {
   appName: Config.APP_NAME || 'Instagram',
   apiUrl: Config.API_URL || 'https://insta-backend-xi.vercel.app/api',
   applicationId: Config.APPLICATION_ID || 'com.instagram',
+  // Empty in the dev flavor, which turns OTA updates off there
+  otaUrl: Config.HOT_UPDATER_URL || '',
+  otaApiKey: Config.HOT_UPDATER_API_KEY || '',
   isDev: Config.APP_ENV === APP_ENVS.DEVELOPMENT,
   isStage: Config.APP_ENV === APP_ENVS.STAGING,
   isProd: Config.APP_ENV === APP_ENVS.PRODUCTION,

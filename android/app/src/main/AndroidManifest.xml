@@ -24,6 +24,8 @@
     android:theme="@style/AppTheme"
     android:usesCleartextTraffic="${usesCleartextTraffic}"
     android:supportsRtl="true">
+    <!-- OTA channel this build listens to; set per flavor in app/build.gradle -->
+    <meta-data android:name="com.hotupdater.CHANNEL" android:value="${hotUpdaterChannel}" />
     <activity
       android:name=".MainActivity"
       android:label="@string/app_name"

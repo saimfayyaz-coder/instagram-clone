@@ -1,0 +1,65 @@
+name: Deploy OTA
+
+# Manual only: Actions tab -> Deploy OTA -> Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel to deploy to
+        type: choice
+        options:
+          - staging
+          - production
+        default: staging
+      force_update:
+        description: Force update (apps reload as soon as the bundle arrives)
+        type: boolean
+        default: false
+      message:
+        description: Note shown in the OTA console (optional)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+# One deploy per channel at a time; a second run waits instead of racing the first
+concurrency:
+  group: deploy-ota-${{ inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Android bundle to ${{ inputs.channel }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The production environment requires an approval and only allows main
+    environment: ${{ inputs.channel }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Deploy
+        env:
+          HOT_UPDATER_SUPABASE_URL: ${{ secrets.HOT_UPDATER_SUPABASE_URL }}
+          HOT_UPDATER_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.HOT_UPDATER_SUPABASE_SERVICE_ROLE_KEY }}
+          HOT_UPDATER_SUPABASE_BUCKET_NAME: ${{ secrets.HOT_UPDATER_SUPABASE_BUCKET_NAME }}
+          CHANNEL: ${{ inputs.channel }}
+          FORCE_UPDATE: ${{ inputs.force_update }}
+          MESSAGE: ${{ inputs.message }}
+          COMMIT: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          args=(deploy -p android -c "$CHANNEL" -m "${MESSAGE:-${COMMIT:0:7} by $ACTOR}")
+          if [ "$FORCE_UPDATE" = "true" ]; then
+            args+=(-f)
+          fi
+          npx hot-updater "${args[@]}"
