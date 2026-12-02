@@ -1,6 +1,7 @@
 import { createListenerMiddleware } from '@reduxjs/toolkit';
 import { clearSession, setAccessToken, authStorage } from '@/entities/session';
 import { setUser } from '@/entities/user';
+import { cancelPendingLikes } from '@/features/like-post';
 
 // RTK async thunks (including RTK Query endpoints) dispatch "<type>/fulfilled" on success
 const FULFILLED_ACTION_SUFFIX = '/fulfilled';
@@ -12,6 +13,7 @@ authListenerMiddleware.startListening({
   predicate: (action) =>
     clearSession.match(action),
   effect: async () => {
+    cancelPendingLikes();
     await authStorage.removeRefreshToken();
   },
 });

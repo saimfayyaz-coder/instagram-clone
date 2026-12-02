@@ -34,6 +34,7 @@ export const PostActions: React.FC<PostActionsProps> = ({
           onPress={onToggleLike}
           accessibilityRole={ACCESSIBILITY_ROLES.BUTTON}
           accessibilityLabel={t(isLiked ? TRANSLATION_KEYS.FEED_UNLIKE : TRANSLATION_KEYS.FEED_LIKE)}
+          accessibilityState={{ selected: isLiked }}
           testID={TEST_IDS.FEED.LIKE_BUTTON}
         >
           <Icon

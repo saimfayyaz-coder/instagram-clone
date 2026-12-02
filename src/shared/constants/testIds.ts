@@ -87,6 +87,7 @@ export const TEST_IDS = {
     POST: 'feed-post',
     AUTHOR: 'feed-post-author',
     LIKE_BUTTON: 'feed-post-like-button',
+    LIKE_COUNT: 'feed-post-like-count',
     SAVE_BUTTON: 'feed-post-save-button',
     MEDIA: 'feed-post-media',
   },
