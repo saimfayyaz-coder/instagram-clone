@@ -1,5 +1,7 @@
 // Schemas import entity barrels that also export UI; the kit is not needed to test validation
 jest.mock('@/shared/ui', () => ({}));
+// The user barrel reaches the store, which loads native media modules
+jest.mock('@/app/store', () => ({}));
 
 import {
   createStep1UsernameSchema,
