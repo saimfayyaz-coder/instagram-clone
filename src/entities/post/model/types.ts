@@ -23,6 +23,8 @@ export interface Post {
   // Null when the author hid the like count from others
   likeCount: number | null;
   commentCount: number;
+  // The author turned comments off
+  commentsDisabled: boolean;
   createdAt: string;
   isLiked: boolean;
   isSaved: boolean;
