@@ -96,3 +96,5 @@ yarn-error.log
 .env.hotupdater
 .hot-updater/output
 .hot-updater/log
+# OTA bundle build output from hot-updater deploy
+/dist/
