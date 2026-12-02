@@ -92,3 +92,7 @@ yarn-error.log
 /artifacts/
 # Detox E2E test account (local only)
 /e2e/.env.e2e
+# hot-updater
+.env.hotupdater
+.hot-updater/output
+.hot-updater/log
