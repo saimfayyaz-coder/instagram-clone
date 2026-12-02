@@ -4,7 +4,7 @@ How we work on this app as a team. Read this once before your first PR.
 
 ## Setup
 
-1. Install Node 22+, JDK 17 and Android Studio (Android SDK + an emulator), following the [React Native environment guide](https://reactnative.dev/docs/set-up-your-environment).
+1. Install Node 24 (it comes with npm 11, which the lock file needs), JDK 17 and Android Studio (Android SDK + an emulator), following the [React Native environment guide](https://reactnative.dev/docs/set-up-your-environment).
 2. Clone the repo and install packages:
    ```sh
    npm ci
