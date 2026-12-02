@@ -12,6 +12,7 @@
     "build:android:prod": "cd android && gradlew assembleProdRelease",
     "bundle:android:prod": "cd android && gradlew bundleProdRelease",
     "ios": "react-native run-ios",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint . --resolve-plugins-relative-to node_modules/@react-native/eslint-config",
     "start": "react-native start",
     "test": "jest __tests__/unit",
