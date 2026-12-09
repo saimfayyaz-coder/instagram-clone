@@ -32,6 +32,8 @@ export const sizes = {
   thumbSm: moderateScale(40),
   thumbMd: moderateScale(44),
   thumbLg: moderateScale(64),
+  // A multi-line text box (e.g. the comment box) grows up to this, then scrolls
+  composerMaxHeight: moderateScale(96),
 };
 
 // Extra touch area around small buttons
