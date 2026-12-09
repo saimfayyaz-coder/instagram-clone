@@ -34,6 +34,7 @@ local.properties
 *.keystore
 *.jks
 !debug.keystore
+keystore.properties
 .kotlin/
 
 # Environment variables
@@ -91,3 +92,9 @@ yarn-error.log
 /artifacts/
 # Detox E2E test account (local only)
 /e2e/.env.e2e
+# hot-updater
+.env.hotupdater
+.hot-updater/output
+.hot-updater/log
+# OTA bundle build output from hot-updater deploy
+/dist/
