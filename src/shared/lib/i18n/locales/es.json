@@ -214,7 +214,8 @@
     "cropFailed": "No se pudo usar esta foto. Prueba con otra."
   },
   "feed": {
-    "likes": "{{value}} Me gusta",
+    "likes_one": "{{value}} Me gusta",
+    "likes_other": "{{value}} Me gusta",
     "viewAllComments": "Ver los {{value}} comentarios",
     "more": "más",
     "like": "Me gusta",

@@ -5,10 +5,11 @@ import {
   Post,
   PostCard,
   PostCardSkeleton,
-  useLocalPostToggles,
+  useLocalSaveToggles,
   USER_POSTS_CONFIG,
   useUserPosts,
 } from '@/entities/post';
+import { useLikeToggle } from '@/features/like-post';
 import { PostOptionsSheet, useDeletePost } from '@/features/delete-post';
 import { Loader } from '@/shared/ui';
 import { layout, spacing } from '@/shared/theme';
@@ -37,7 +38,8 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
   const [closingPosts, setClosingPosts] = useState<Post[] | null>(null);
 
   const { posts: cachedPosts, isLoading, isLoadingMore, loadMore } = useUserPosts(userId);
-  const { posts, toggleLike, toggleSave } = useLocalPostToggles(cachedPosts);
+  const { posts, toggleSave } = useLocalSaveToggles(cachedPosts);
+  const { toggleLike } = useLikeToggle();
   const { confirmDelete } = useDeletePost(userId);
 
   // Fixed on first render so later pages don't move the starting point

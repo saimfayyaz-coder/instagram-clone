@@ -214,7 +214,8 @@
     "cropFailed": "یہ تصویر استعمال نہیں ہو سکی۔ کوئی اور تصویر آزمائیں۔"
   },
   "feed": {
-    "likes": "{{value}} پسندیدگیاں",
+    "likes_one": "{{value}} پسندیدگی",
+    "likes_other": "{{value}} پسندیدگیاں",
     "viewAllComments": "تمام {{value}} تبصرے دیکھیں",
     "more": "مزید",
     "like": "پسند کریں",

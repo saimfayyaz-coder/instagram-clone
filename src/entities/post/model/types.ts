@@ -20,7 +20,8 @@ export interface Post {
   // Width divided by height, shared by every image in the post
   aspectRatio: number;
   caption: string;
-  likeCount: number;
+  // Null when the author hid the like count from others
+  likeCount: number | null;
   commentCount: number;
   createdAt: string;
   isLiked: boolean;
@@ -44,7 +45,7 @@ export interface ApiPost {
   aspectRatio: number;
   caption: string;
   location: string;
-  likeCount: number;
+  likeCount: number | null;
   commentCount: number;
   hideLikeCount: boolean;
   commentsDisabled: boolean;

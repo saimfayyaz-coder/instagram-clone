@@ -6,7 +6,7 @@ import { useTheme } from '@/shared/hooks';
 import { hitSlop, spacing } from '@/shared/theme';
 import { ACCESSIBILITY_ROLES, APP_ICONS, TEST_IDS } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
-import { formatRelativeTime } from '@/shared/lib/formatters';
+import { formatRelativeTime, formatStat } from '@/shared/lib/formatters';
 import { Post } from '../model/types';
 import { POST_CONFIG } from '../model/constants';
 import { PostMediaCarousel } from './PostMediaCarousel';
@@ -108,9 +108,15 @@ export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onT
         />
 
         <Stack gap="xs">
-          <Text weight="semibold">
-            {t(TRANSLATION_KEYS.FEED_LIKES, { value: post.likeCount.toLocaleString() })}
-          </Text>
+          {/* Hidden when there are no likes, or when the author hid the count */}
+          {post.likeCount ? (
+            <Text weight="semibold" testID={TEST_IDS.FEED.LIKE_COUNT}>
+              {t(TRANSLATION_KEYS.FEED_LIKES, {
+                count: post.likeCount,
+                value: formatStat(post.likeCount),
+              })}
+            </Text>
+          ) : null}
 
           <Text>
             <Text weight="semibold">{post.author.username} </Text>
