@@ -48,7 +48,7 @@ export const addCommentApi = baseApi.injectEndpoints({
 
         try {
           const { data } = await queryFulfilled;
-          const saved = mapApiComment(data.data.comment);
+          const saved = mapApiComment(data?.data?.comment);
           dispatch(
             commentApi.util.updateQueryData('getPostComments', postId, draft => {
               // A refetch may already have brought the saved comment in
