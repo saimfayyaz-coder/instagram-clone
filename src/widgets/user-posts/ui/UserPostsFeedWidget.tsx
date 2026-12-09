@@ -22,6 +22,7 @@ export interface UserPostsFeedWidgetProps {
   isOwnPosts: boolean;
   // Called as soon as a delete is confirmed, so the screen can close like Instagram
   onDeleted: () => void;
+  onPressComment?: (post: Post) => void;
 }
 
 export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
@@ -29,6 +30,7 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
   initialPostId,
   isOwnPosts,
   onDeleted,
+  onPressComment,
 }) => {
   const listRef = useRef<FlatList<Post>>(null);
   const optionsSheetRef = useRef<BottomSheetModal>(null);
@@ -87,9 +89,10 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
         onToggleLike={toggleLike}
         onToggleSave={toggleSave}
         onPressMore={isOwnPosts ? handlePressMore : undefined}
+        onPressComment={onPressComment}
       />
     ),
-    [handlePressMore, isOwnPosts, toggleLike, toggleSave],
+    [handlePressMore, isOwnPosts, onPressComment, toggleLike, toggleSave],
   );
 
   const renderFooter = useCallback(

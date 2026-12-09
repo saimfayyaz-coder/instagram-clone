@@ -180,7 +180,6 @@ export enum TRANSLATION_KEYS {
 
   // Feed
   FEED_LIKES = 'feed.likes',
-  FEED_VIEW_ALL_COMMENTS = 'feed.viewAllComments',
   FEED_MORE = 'feed.more',
   FEED_LIKE = 'feed.like',
   FEED_UNLIKE = 'feed.unlike',
@@ -190,6 +189,7 @@ export enum TRANSLATION_KEYS {
   FEED_EMPTY_TITLE = 'feed.emptyTitle',
   FEED_EMPTY_SUBTITLE = 'feed.emptySubtitle',
   FEED_FIND_PEOPLE = 'feed.findPeople',
+  FEED_COMMENT = 'feed.comment',
 
   // Posts
   POST_POSTS_TITLE = 'post.postsTitle',
@@ -201,6 +201,20 @@ export enum TRANSLATION_KEYS {
   POST_DELETED = 'post.deleted',
   POST_DELETE_FAILED_TITLE = 'post.deleteFailedTitle',
   POST_LOAD_FAILED = 'post.loadFailed',
+
+  // Comments
+  COMMENTS_TITLE = 'comments.title',
+  COMMENTS_PLACEHOLDER = 'comments.placeholder',
+  COMMENTS_POST = 'comments.post',
+  COMMENTS_POSTING = 'comments.posting',
+  COMMENTS_EMPTY_TITLE = 'comments.emptyTitle',
+  COMMENTS_EMPTY_SUBTITLE = 'comments.emptySubtitle',
+  COMMENTS_DISABLED = 'comments.disabled',
+  COMMENTS_LOAD_FAILED = 'comments.loadFailed',
+  COMMENTS_DELETE = 'comments.delete',
+  COMMENTS_DELETE_CONFIRM_TITLE = 'comments.deleteConfirmTitle',
+  COMMENTS_DELETE_CONFIRM_MESSAGE = 'comments.deleteConfirmMessage',
+  COMMENTS_COUNTER = 'comments.counter',
 
   // Create post
   CREATE_POST_TITLE = 'createPost.title',
@@ -258,6 +272,10 @@ export enum TRANSLATION_KEYS {
   ERROR_INVALID_RESET_TOKEN = 'errors.INVALID_RESET_TOKEN',
   ERROR_SERVER = 'errors.SERVER_ERROR',
   ERROR_POST_NOT_FOUND = 'errors.POST_NOT_FOUND',
+  ERROR_COMMENT_NOT_FOUND = 'errors.COMMENT_NOT_FOUND',
+  ERROR_COMMENT_REQUIRED = 'errors.COMMENT_REQUIRED',
+  ERROR_COMMENT_TOO_LONG = 'errors.COMMENT_TOO_LONG',
+  ERROR_COMMENTS_DISABLED = 'errors.COMMENTS_DISABLED',
   ERROR_POST_MEDIA_REQUIRED = 'errors.POST_MEDIA_REQUIRED',
   ERROR_POST_TOO_MANY_MEDIA = 'errors.POST_TOO_MANY_MEDIA',
   ERROR_CAPTION_TOO_LONG = 'errors.CAPTION_TOO_LONG',
