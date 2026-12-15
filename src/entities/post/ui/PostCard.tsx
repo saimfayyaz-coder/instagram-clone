@@ -6,7 +6,7 @@ import { useTheme } from '@/shared/hooks';
 import { hitSlop, spacing } from '@/shared/theme';
 import { ACCESSIBILITY_ROLES, APP_ICONS, TEST_IDS } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
-import { formatRelativeTime, formatStat } from '@/shared/lib/formatters';
+import { formatRelativeTime } from '@/shared/lib/formatters';
 import { Post } from '../model/types';
 import { POST_CONFIG } from '../model/constants';
 import { PostMediaCarousel } from './PostMediaCarousel';
@@ -19,9 +19,11 @@ export interface PostCardProps {
   // Shows the options button when given
   onPressMore?: (post: Post) => void;
   onPressAuthor?: (post: Post) => void;
+  // Opens the comments; the comment button and link only show when given
+  onPressComment?: (post: Post) => void;
 }
 
-export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onToggleSave, onPressMore, onPressAuthor }) => {
+export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onToggleSave, onPressMore, onPressAuthor, onPressComment }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -40,6 +42,9 @@ export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onT
   const handleExpandCaption = useCallback(() => setIsCaptionExpanded(true), []);
   const handlePressMore = useCallback(() => onPressMore?.(post), [onPressMore, post]);
   const handlePressAuthor = useCallback(() => onPressAuthor?.(post), [onPressAuthor, post]);
+  const handlePressComment = useCallback(() => onPressComment?.(post), [onPressComment, post]);
+  // Comments that are turned off stay hidden, like Instagram
+  const showComments = Boolean(onPressComment) && !post.commentsDisabled;
 
   const isCaptionLong = post.caption.length > POST_CONFIG.CAPTION_PREVIEW_LENGTH;
   const isCaptionCut = isCaptionLong && !isCaptionExpanded;
@@ -101,23 +106,16 @@ export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onT
         <PostActions
           isLiked={post.isLiked}
           isSaved={post.isSaved}
+          likeCount={post.likeCount}
+          commentCount={showComments ? post.commentCount : 0}
           imageCount={post.images.length}
           activeIndex={activeIndex}
           onToggleLike={handleToggleLike}
           onToggleSave={handleToggleSave}
+          onPressComment={showComments ? handlePressComment : undefined}
         />
 
         <Stack gap="xs">
-          {/* Hidden when there are no likes, or when the author hid the count */}
-          {post.likeCount ? (
-            <Text weight="semibold" testID={TEST_IDS.FEED.LIKE_COUNT}>
-              {t(TRANSLATION_KEYS.FEED_LIKES, {
-                count: post.likeCount,
-                value: formatStat(post.likeCount),
-              })}
-            </Text>
-          ) : null}
-
           <Text>
             <Text weight="semibold">{post.author.username} </Text>
             {visibleCaption}
@@ -127,12 +125,6 @@ export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onT
               </Text>
             )}
           </Text>
-
-          {post.commentCount > 0 && (
-            <Text color={theme.colors.textSecondary}>
-              {t(TRANSLATION_KEYS.FEED_VIEW_ALL_COMMENTS, { value: post.commentCount })}
-            </Text>
-          )}
 
           <Text variant="caption">{formatRelativeTime(t, post.createdAt)}</Text>
         </Stack>

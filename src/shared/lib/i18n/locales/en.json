@@ -194,7 +194,11 @@
     "FILE_TOO_LARGE": "This photo is too large.",
     "UPLOAD_FAILED": "Couldn't upload the photo. Please try again.",
     "RATE_LIMITED": "You're doing that too often. Try again later.",
-    "CANNOT_FOLLOW_SELF": "You can't follow yourself."
+    "CANNOT_FOLLOW_SELF": "You can't follow yourself.",
+    "COMMENT_NOT_FOUND": "This comment is no longer available.",
+    "COMMENT_REQUIRED": "Write a comment first.",
+    "COMMENT_TOO_LONG": "Comment is too long.",
+    "COMMENTS_DISABLED": "Comments are turned off for this post."
   },
   "mediaPicker": {
     "profileTitle": "New profile picture",
@@ -216,7 +220,6 @@
   "feed": {
     "likes_one": "{{value}} like",
     "likes_other": "{{value}} likes",
-    "viewAllComments": "View all {{value}} comments",
     "more": "more",
     "like": "Like",
     "unlike": "Unlike",
@@ -225,7 +228,8 @@
     "allCaughtUp": "You're all caught up",
     "emptyTitle": "Welcome to Instagram",
     "emptySubtitle": "Follow people to see their photos here.",
-    "findPeople": "Find people"
+    "findPeople": "Find people",
+    "comment": "Comment"
   },
   "time": {
     "justNow": "Just now",
@@ -244,6 +248,20 @@
     "deleted": "Post deleted.",
     "deleteFailedTitle": "Couldn't delete post",
     "loadFailed": "Couldn't load posts."
+  },
+  "comments": {
+    "title": "Comments",
+    "placeholder": "Add a comment...",
+    "post": "Post",
+    "posting": "Posting...",
+    "emptyTitle": "No comments yet",
+    "emptySubtitle": "Start the conversation.",
+    "disabled": "Comments on this post have been turned off.",
+    "loadFailed": "Couldn't load comments.",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete comment?",
+    "deleteConfirmMessage": "This comment will be removed for everyone.",
+    "counter": "{{value}}/{{max}}"
   },
   "createPost": {
     "title": "New post",

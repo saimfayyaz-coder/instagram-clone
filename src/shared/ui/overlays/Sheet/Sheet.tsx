@@ -4,6 +4,7 @@ import {
   BottomSheetBackdrop,
   BottomSheetModal,
   BottomSheetBackdropProps,
+  BottomSheetModalProps,
   ANIMATION_CONFIGS,
 } from '@gorhom/bottom-sheet';
 import { useReducedMotion, ReduceMotion } from 'react-native-reanimated';
@@ -22,6 +23,12 @@ export interface SheetProps {
   onChange?: (index: number) => void;
   backgroundStyle?: StyleProp<ViewStyle>;
   handleIndicatorStyle?: StyleProp<ViewStyle>;
+  // Stays pinned to the bottom of the sheet, e.g. a comment box (render it in SheetFooter)
+  footerComponent?: BottomSheetModalProps['footerComponent'];
+  // How the sheet moves when a text input inside it opens the keyboard
+  keyboardBehavior?: BottomSheetModalProps['keyboardBehavior'];
+  keyboardBlurBehavior?: BottomSheetModalProps['keyboardBlurBehavior'];
+  android_keyboardInputMode?: BottomSheetModalProps['android_keyboardInputMode'];
 }
 
 // Themed modal bottom sheet. Open/close it through a BottomSheetModal ref
@@ -39,6 +46,10 @@ export const Sheet = forwardRef<BottomSheetModal, SheetProps>(
       onChange,
       backgroundStyle,
       handleIndicatorStyle,
+      footerComponent,
+      keyboardBehavior,
+      keyboardBlurBehavior,
+      android_keyboardInputMode,
     },
     ref
   ) => {
@@ -109,6 +120,10 @@ export const Sheet = forwardRef<BottomSheetModal, SheetProps>(
         onChange={handleChange}
         onDismiss={handleDismiss}
         backdropComponent={renderBackdrop}
+        footerComponent={footerComponent}
+        keyboardBehavior={keyboardBehavior}
+        keyboardBlurBehavior={keyboardBlurBehavior}
+        android_keyboardInputMode={android_keyboardInputMode}
       >
         {children}
       </BottomSheetModal>

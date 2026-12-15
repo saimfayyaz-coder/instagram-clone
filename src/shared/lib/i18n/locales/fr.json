@@ -194,7 +194,11 @@
     "FILE_TOO_LARGE": "Cette photo est trop volumineuse.",
     "UPLOAD_FAILED": "Impossible d’envoyer la photo. Veuillez réessayer.",
     "RATE_LIMITED": "Vous faites cela trop souvent. Réessayez plus tard.",
-    "CANNOT_FOLLOW_SELF": "Vous ne pouvez pas vous suivre vous-même."
+    "CANNOT_FOLLOW_SELF": "Vous ne pouvez pas vous suivre vous-même.",
+    "COMMENT_NOT_FOUND": "Ce commentaire n’est plus disponible.",
+    "COMMENT_REQUIRED": "Écrivez d’abord un commentaire.",
+    "COMMENT_TOO_LONG": "Le commentaire est trop long.",
+    "COMMENTS_DISABLED": "Les commentaires sont désactivés pour cette publication."
   },
   "mediaPicker": {
     "profileTitle": "Nouvelle photo de profil",
@@ -216,7 +220,6 @@
   "feed": {
     "likes_one": "{{value}} J’aime",
     "likes_other": "{{value}} J’aime",
-    "viewAllComments": "Afficher les {{value}} commentaires",
     "more": "plus",
     "like": "J’aime",
     "unlike": "Je n’aime plus",
@@ -225,7 +228,8 @@
     "allCaughtUp": "Vous êtes à jour",
     "emptyTitle": "Bienvenue sur Instagram",
     "emptySubtitle": "Suivez des personnes pour voir leurs photos ici.",
-    "findPeople": "Trouver des personnes"
+    "findPeople": "Trouver des personnes",
+    "comment": "Commenter"
   },
   "time": {
     "justNow": "À l’instant",
@@ -244,6 +248,20 @@
     "deleted": "Publication supprimée.",
     "deleteFailedTitle": "Impossible de supprimer la publication",
     "loadFailed": "Impossible de charger les publications."
+  },
+  "comments": {
+    "title": "Commentaires",
+    "placeholder": "Ajouter un commentaire...",
+    "post": "Publier",
+    "posting": "Publication...",
+    "emptyTitle": "Aucun commentaire pour le moment",
+    "emptySubtitle": "Lancez la conversation.",
+    "disabled": "Les commentaires sont désactivés pour cette publication.",
+    "loadFailed": "Impossible de charger les commentaires.",
+    "delete": "Supprimer",
+    "deleteConfirmTitle": "Supprimer le commentaire ?",
+    "deleteConfirmMessage": "Ce commentaire sera supprimé pour tout le monde.",
+    "counter": "{{value}}/{{max}}"
   },
   "createPost": {
     "title": "Nouvelle publication",

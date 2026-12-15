@@ -29,12 +29,12 @@ import {
   PermissionGuardView,
 } from '@/features/media-picker';
 import {
-  createClientRequestId,
   postDraftCropFailed,
   postDraftCropped,
   postDraftStarted,
   usePostMediaSelection,
 } from '@/features/create-post';
+import { createClientRequestId } from '@/shared/lib/ids';
 
 export const CreatePostSelectPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();

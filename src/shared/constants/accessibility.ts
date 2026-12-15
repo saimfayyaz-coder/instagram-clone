@@ -34,3 +34,8 @@ export const ACCESSIBILITY_ROLES = {
 
 export type AccessibilityRoleType =
   (typeof ACCESSIBILITY_ROLES)[keyof typeof ACCESSIBILITY_ROLES];
+
+// Custom actions offered to screen readers (e.g. in place of a long press)
+export const ACCESSIBILITY_ACTIONS = {
+  DELETE: 'delete',
+} as const;

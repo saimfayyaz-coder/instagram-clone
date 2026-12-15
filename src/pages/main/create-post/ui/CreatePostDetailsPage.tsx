@@ -34,13 +34,13 @@ import { POST_CONFIG, POST_LIMITS } from '@/entities/post';
 import {
   PostDetailsSchemaType,
   clearPostDraft,
-  createClientRequestId,
   createPostDetailsSchema,
   postUploadStarted,
   runPostUpload,
   selectIsPostUploadBusy,
   selectPostDraft,
 } from '@/features/create-post';
+import { createClientRequestId } from '@/shared/lib/ids';
 
 export const CreatePostDetailsPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();

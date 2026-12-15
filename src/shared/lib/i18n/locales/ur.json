@@ -194,7 +194,11 @@
     "FILE_TOO_LARGE": "یہ تصویر بہت بڑی ہے۔",
     "UPLOAD_FAILED": "تصویر اپ لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
     "RATE_LIMITED": "آپ یہ بہت زیادہ کر رہے ہیں۔ بعد میں کوشش کریں۔",
-    "CANNOT_FOLLOW_SELF": "آپ خود کو فالو نہیں کر سکتے۔"
+    "CANNOT_FOLLOW_SELF": "آپ خود کو فالو نہیں کر سکتے۔",
+    "COMMENT_NOT_FOUND": "یہ تبصرہ اب دستیاب نہیں ہے۔",
+    "COMMENT_REQUIRED": "پہلے تبصرہ لکھیں۔",
+    "COMMENT_TOO_LONG": "تبصرہ بہت طویل ہے۔",
+    "COMMENTS_DISABLED": "اس پوسٹ پر تبصرے بند ہیں۔"
   },
   "mediaPicker": {
     "profileTitle": "نئی پروفائل تصویر",
@@ -216,7 +220,6 @@
   "feed": {
     "likes_one": "{{value}} پسندیدگی",
     "likes_other": "{{value}} پسندیدگیاں",
-    "viewAllComments": "تمام {{value}} تبصرے دیکھیں",
     "more": "مزید",
     "like": "پسند کریں",
     "unlike": "ناپسند کریں",
@@ -225,7 +228,8 @@
     "allCaughtUp": "آپ سب کچھ دیکھ چکے ہیں",
     "emptyTitle": "انسٹاگرام میں خوش آمدید",
     "emptySubtitle": "لوگوں کو فالو کریں تاکہ ان کی تصاویر یہاں نظر آئیں۔",
-    "findPeople": "لوگ تلاش کریں"
+    "findPeople": "لوگ تلاش کریں",
+    "comment": "تبصرہ کریں"
   },
   "time": {
     "justNow": "ابھی ابھی",
@@ -244,6 +248,20 @@
     "deleted": "پوسٹ حذف ہو گئی۔",
     "deleteFailedTitle": "پوسٹ حذف نہیں ہو سکی",
     "loadFailed": "پوسٹس لوڈ نہیں ہو سکیں۔"
+  },
+  "comments": {
+    "title": "تبصرے",
+    "placeholder": "تبصرہ شامل کریں...",
+    "post": "پوسٹ کریں",
+    "posting": "پوسٹ ہو رہا ہے...",
+    "emptyTitle": "ابھی تک کوئی تبصرہ نہیں",
+    "emptySubtitle": "گفتگو شروع کریں۔",
+    "disabled": "اس پوسٹ پر تبصرے بند کر دیے گئے ہیں۔",
+    "loadFailed": "تبصرے لوڈ نہیں ہو سکے۔",
+    "delete": "حذف کریں",
+    "deleteConfirmTitle": "تبصرہ حذف کریں؟",
+    "deleteConfirmMessage": "یہ تبصرہ سب کے لیے ہٹا دیا جائے گا۔",
+    "counter": "{{value}}/{{max}}"
   },
   "createPost": {
     "title": "نئی پوسٹ",

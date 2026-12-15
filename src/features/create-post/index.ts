@@ -6,5 +6,4 @@ export * from './model/selectors';
 export * from './model/postDetailsSchema';
 export * from './model/runPostUpload';
 export * from './model/usePostMediaSelection';
-export * from './lib/createClientRequestId';
 export * from './ui/PostUploadBanner';

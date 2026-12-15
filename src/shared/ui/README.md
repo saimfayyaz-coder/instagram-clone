@@ -13,7 +13,7 @@ posts or auth state. Domain UI lives in `entities/*/ui`, `features/*/ui` or `wid
 | `form/`       | `FormField`, `ErrorAlert`, `DividerWithText`                              |
 | `list/`       | `ListItem` (rows in lists and sheet options), `ListSection` (titled group), `Grid` (square-tile grid on FlashList) |
 | `feedback/`   | `EmptyState`                                                              |
-| `overlays/`   | `Sheet`, `SheetContent`, `SheetHeader`, `ToastOverlay`, `AlertOverlay`, `LoadingHudOverlay` |
+| `overlays/`   | `Sheet`, `SheetContent`, `SheetHeader`, `SheetList`, `SheetFooter`, `ToastOverlay`, `AlertOverlay`, `LoadingHudOverlay` |
 | `templates/`  | Reusable screen templates: `AuthLayout`, `AuthStepLayout` (+ `AuthHeader`, `AuthFooter`, `AuthStepHeader`, `LanguageDropdownButton`) |
 
 ### Import rules
@@ -51,7 +51,9 @@ posts or auth state. Domain UI lives in `entities/*/ui`, `features/*/ui` or `wid
    outside a `Section`.
 4. **Spacing between elements** uses `Stack gap="md"`, `Spacer`, or `theme.spacing.*`, not raw `ms(n)`.
 5. **Sheets:** wrap static sheet content in `SheetContent` (applies `layout.sheetGutter` and must be
-   the direct child of `Sheet` so dynamic sizing works). Long lists use `BottomSheetFlatList`.
+   the direct child of `Sheet` so dynamic sizing works). Long lists use `SheetList` (FlashList that scrolls
+   with the sheet). A bar pinned to the bottom (e.g. a comment box) goes in `SheetFooter`, rendered from
+   `Sheet`'s `footerComponent`; text inputs inside a sheet use `BottomSheetTextInput`.
 6. **Rows:** a `View` that only lays children out horizontally is a `Row`
    (`commonStyles.rowCenter` = `<Row>`, `rowBetween` = `<Row justify="space-between">`).
 7. **No magic strings:** compare against and pass constants (`BUTTON_VARIANTS.PRIMARY`,
