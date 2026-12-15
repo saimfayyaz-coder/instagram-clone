@@ -3,6 +3,13 @@ module.exports = {
   extends: '@react-native',
   overrides: [
     {
+      // Logs go through logger from @/shared/lib/monitoring, which scrubs them before reporting
+      files: ['src/**/*.ts', 'src/**/*.tsx'],
+      rules: {
+        'no-console': 'error',
+      },
+    },
+    {
       // App code uses the UI kit; only shared/ui may wrap React Native primitives
       files: ['src/**/*.ts', 'src/**/*.tsx'],
       excludedFiles: ['src/shared/ui/**'],

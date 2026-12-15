@@ -1,4 +1,5 @@
 import { MediaAsset, UploadPreset } from '@/shared/types/media.types';
+import { logger } from '@/shared/lib/monitoring';
 import { computeResizeSize } from './computeResizeSize';
 import { imageEditorResize } from './imageEditorResize';
 
@@ -18,20 +19,16 @@ export const prepareForUpload = async (
 ): Promise<MediaAsset> => {
   const target = computeResizeSize(asset.width, asset.height, preset.maxEdge);
   if (!target) {
-    if (__DEV__) {
-      console.log(`[upload] ${asset.width}x${asset.height}, ${toKb(asset.fileSize)} (no resize)`);
-    }
+    logger.debug(`[upload] ${asset.width}x${asset.height}, ${toKb(asset.fileSize)} (no resize)`);
     return asset;
   }
 
   try {
     const resized = await imageEditorResize.resize(asset, target, preset.quality);
-    if (__DEV__) {
-      console.log(
-        `[upload] ${asset.width}x${asset.height}, ${toKb(asset.fileSize)} -> ` +
-          `${resized.width}x${resized.height}, ${toKb(resized.fileSize)}`,
-      );
-    }
+    logger.debug(
+      `[upload] ${asset.width}x${asset.height}, ${toKb(asset.fileSize)} -> ` +
+        `${resized.width}x${resized.height}, ${toKb(resized.fileSize)}`,
+    );
     return resized;
   } catch {
     return asset;

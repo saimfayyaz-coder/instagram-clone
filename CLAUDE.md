@@ -80,6 +80,14 @@ Layers, top to bottom; a layer imports only from layers below it:
 - Feedback: `showToast(...)` from `@/shared/lib/toast` and `showAlert(...)` from `@/shared/lib/alert`. Plain functions, callable from components, hooks, helpers and middleware. `ToastOverlay`/`AlertOverlay` (mounted in `App.tsx`) keep their own state and register through `createOverlayController` (`shared/lib/overlay`); toast and alert are not in Redux.
 - Redux selectors live in `entities/*/model/selectors.ts`; read state with `useAppSelector`.
 
+## Logging and monitoring
+
+- **Log through `logger`** from `@/shared/lib/monitoring`, never `console.*` (lint error in `src/`). The logger scrubs sensitive data and sends logs from stage/prod release builds.
+- Levels: `debug` (dev only, never leaves the device), `info` (normal step), `warn` (failed but recovered), `error` (real failure, reported on its own).
+- Call shape: `logger.warn('[area] Short fixed message', { status, key, error })`. Keep the message fixed and put details in the object so errors group; pass a caught error as `error` to keep its stack.
+- Never log tokens, passwords, OTPs, emails or request bodies on purpose; the scrubber is a safety net.
+- Errors and breadcrumbs go through `monitoring` (`captureError`, `addBreadcrumb`, `setUser(id)`), never a vendor SDK directly. `setUser` takes the internal id only.
+
 ## Naming
 
 | Kind | Rule |
