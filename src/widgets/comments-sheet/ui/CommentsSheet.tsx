@@ -20,6 +20,8 @@ import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { useAppSelector } from '@/app/store/hooks';
 import { findCachedPost } from '@/entities/post';
 import { Comment, CommentAuthor, CommentItem, COMMENTS_CONFIG } from '@/entities/comment';
+import { CommentComposer } from '@/features/add-comment';
+import { useDeleteComment } from '@/features/delete-comment';
 import { usePostComments } from '../model/usePostComments';
 
 export interface CommentsSheetProps {
@@ -43,6 +45,7 @@ export const CommentsSheet: React.FC<CommentsSheetProps> = ({
   // Read from the cache, so the count and settings stay live on any screen
   const post = useAppSelector(state => (postId ? findCachedPost(state, postId) : undefined));
   const { comments, isLoading, isError, isLoadingMore, loadMore, retry } = usePostComments(postId);
+  const { confirmDelete } = useDeleteComment();
   const commentsDisabled = post?.commentsDisabled ?? false;
   const snapPoints = useMemo(() => [...COMMENTS_CONFIG.SNAP_POINTS], []);
 
@@ -67,9 +70,10 @@ export const CommentsSheet: React.FC<CommentsSheetProps> = ({
       <CommentItem
         comment={item}
         onPressAuthor={onPressAuthor ? handlePressAuthor : undefined}
+        onDelete={confirmDelete}
       />
     ),
-    [handlePressAuthor, onPressAuthor],
+    [confirmDelete, handlePressAuthor, onPressAuthor],
   );
 
   const emptyComponent = useMemo(() => {
@@ -106,18 +110,30 @@ export const CommentsSheet: React.FC<CommentsSheetProps> = ({
     );
   }, [commentsDisabled, isError, isLoading, retry, t]);
 
-  // With comments off, the post author still sees old comments; the notice explains why they can't add one
+  // With comments off there is no comment box. The post author still sees old comments, so a
+  // notice explains why; with no comments the empty state already says it.
   const showDisabledNotice = commentsDisabled && comments.length > 0;
   const renderFooter = useCallback(
-    (props: SheetFooterRenderProps) =>
-      showDisabledNotice ? (
-        <SheetFooter {...props} testID={TEST_IDS.COMMENTS.DISABLED_NOTICE}>
-          <Text variant="caption" align="center" color={theme.colors.textSecondary}>
-            {t(TRANSLATION_KEYS.COMMENTS_DISABLED)}
-          </Text>
-        </SheetFooter>
-      ) : null,
-    [showDisabledNotice, t, theme.colors.textSecondary],
+    (props: SheetFooterRenderProps) => {
+      if (!commentsDisabled) {
+        return (
+          <SheetFooter {...props}>
+            <CommentComposer postId={postId} />
+          </SheetFooter>
+        );
+      }
+      if (showDisabledNotice) {
+        return (
+          <SheetFooter {...props} testID={TEST_IDS.COMMENTS.DISABLED_NOTICE}>
+            <Text variant="caption" align="center" color={theme.colors.textSecondary}>
+              {t(TRANSLATION_KEYS.COMMENTS_DISABLED)}
+            </Text>
+          </SheetFooter>
+        );
+      }
+      return null;
+    },
+    [commentsDisabled, postId, showDisabledNotice, t, theme.colors.textSecondary],
   );
 
   return (
@@ -126,6 +142,8 @@ export const CommentsSheet: React.FC<CommentsSheetProps> = ({
       snapPoints={snapPoints}
       onDismiss={onDismiss}
       footerComponent={renderFooter}
+      keyboardBehavior="interactive"
+      keyboardBlurBehavior="restore"
     >
       <View style={styles.container} testID={TEST_IDS.COMMENTS.SHEET}>
         <SheetHeader title={t(TRANSLATION_KEYS.COMMENTS_TITLE)} />
