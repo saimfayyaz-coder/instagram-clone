@@ -5,7 +5,7 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/shared/hooks';
 import { UserLink } from '@/entities/user';
-import { APP_ICONS } from '@/shared/constants';
+import { APP_ICONS, SHEET_NAMES } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { formatDisplayUrl } from '@/shared/lib/formatters';
 import { ms } from '@/shared/theme';
@@ -38,6 +38,7 @@ export const ProfileLinksSheet: React.FC<ProfileLinksSheetProps> = ({
 
   return (
     <Sheet
+      name={SHEET_NAMES.PROFILE_LINKS}
       ref={bottomSheetRef as any}
       enableDynamicSizing
       enablePanDownToClose

@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/shared/hooks';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { ms, commonStyles, iconSize, layout } from '@/shared/theme';
-import { APP_ICONS, GALLERY_CONFIG } from '@/shared/constants';
+import { APP_ICONS, GALLERY_CONFIG, SHEET_NAMES } from '@/shared/constants';
 import { MediaAlbum } from '@/shared/types';
 
 export interface AlbumSelectSheetProps {
@@ -76,6 +76,7 @@ export const AlbumSelectSheet: React.FC<AlbumSelectSheetProps> = ({
 
   return (
     <Sheet
+      name={SHEET_NAMES.ALBUM_SELECT}
       ref={bottomSheetRef as any}
       snapPoints={snapPoints}
       enablePanDownToClose

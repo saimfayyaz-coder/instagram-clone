@@ -3,6 +3,6 @@ export { logger } from './logger';
 export type { LogData } from './logger';
 export { AppErrorBoundary } from './ErrorBoundary';
 export { scrub, scrubString } from './scrubber';
-export { MONITORING_CONFIG, LOG_LEVELS } from './config';
+export { MONITORING_CONFIG, LOG_LEVELS, BREADCRUMB_CATEGORIES } from './config';
 export type { LogLevel } from './config';
-export type { Breadcrumb, MonitoringAdapter, MonitoringContext } from './types';
+export type { Breadcrumb, CaptureOptions, MonitoringAdapter, MonitoringContext } from './types';

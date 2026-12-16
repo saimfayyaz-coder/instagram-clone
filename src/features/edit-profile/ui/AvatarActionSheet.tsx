@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useCaptureMedia } from '@/shared/hooks';
 import { MediaAsset } from '@/shared/types';
 import { ms } from '@/shared/theme';
-import { APP_ICONS, CROP_PRESETS, MEDIA_SOURCES, MediaSource } from '@/shared/constants';
+import { APP_ICONS, CROP_PRESETS, MEDIA_SOURCES, MediaSource, SHEET_NAMES } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 
 export interface AvatarActionSheetProps {
@@ -51,6 +51,7 @@ export const AvatarActionSheet: React.FC<AvatarActionSheetProps> = ({
 
   return (
     <Sheet
+      name={SHEET_NAMES.AVATAR_ACTION}
       ref={bottomSheetRef as any}
       enableDynamicSizing
       enablePanDownToClose

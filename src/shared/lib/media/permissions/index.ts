@@ -1,4 +1,5 @@
 import { PERMISSION_STATES, PermissionKind, PermissionState } from '@/shared/constants';
+import { logger } from '@/shared/lib/monitoring';
 import { nativePermissions } from './nativePermissions';
 
 export const isPermissionUsable = (state: PermissionState): boolean =>
@@ -7,7 +8,8 @@ export const isPermissionUsable = (state: PermissionState): boolean =>
 export const checkPermission = async (kind: PermissionKind): Promise<PermissionState> => {
   try {
     return await nativePermissions.check(kind);
-  } catch {
+  } catch (error) {
+    logger.warn('[permissions] Check failed', { kind, error });
     return PERMISSION_STATES.DENIED;
   }
 };
@@ -15,7 +17,8 @@ export const checkPermission = async (kind: PermissionKind): Promise<PermissionS
 export const requestPermission = async (kind: PermissionKind): Promise<PermissionState> => {
   try {
     return await nativePermissions.request(kind);
-  } catch {
+  } catch (error) {
+    logger.warn('[permissions] Request failed', { kind, error });
     return PERMISSION_STATES.DENIED;
   }
 };

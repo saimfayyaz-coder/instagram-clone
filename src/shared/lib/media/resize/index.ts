@@ -30,7 +30,12 @@ export const prepareForUpload = async (
         `${resized.width}x${resized.height}, ${toKb(resized.fileSize)}`,
     );
     return resized;
-  } catch {
+  } catch (error) {
+    logger.warn('[upload] Resize failed, sending the original', {
+      error,
+      width: asset.width,
+      height: asset.height,
+    });
     return asset;
   }
 };

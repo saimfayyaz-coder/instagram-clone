@@ -27,6 +27,14 @@ export const MONITORING_CONFIG = {
   LOG_LEVEL_ORDER: [LOG_LEVELS.DEBUG, LOG_LEVELS.INFO, LOG_LEVELS.WARN, LOG_LEVELS.ERROR],
 } as const;
 
+// Groups breadcrumbs in the steps shown before an error
+export const BREADCRUMB_CATEGORIES = {
+  LOG: 'log',
+  SHEET: 'ui.sheet',
+  TOAST: 'ui.toast',
+  ALERT: 'ui.alert',
+} as const;
+
 export const SCRUB_CONFIG = {
   REDACTED: '[redacted]',
   TRUNCATED: '[truncated]',

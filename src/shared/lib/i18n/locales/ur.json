@@ -93,7 +93,13 @@
     "sectionLogin": "لاگ ان",
     "logout": "لاگ آؤٹ",
     "logoutConfirmTitle": "اپنے اکاؤنٹ سے لاگ آؤٹ کریں؟",
-    "logoutConfirmMessage": "Instagram استعمال کرنے کے لیے آپ کو دوبارہ لاگ ان کرنا ہوگا۔"
+    "logoutConfirmMessage": "Instagram استعمال کرنے کے لیے آپ کو دوبارہ لاگ ان کرنا ہوگا۔",
+    "sectionMonitoringTest": "مانیٹرنگ ٹیسٹ (صرف اسٹیجنگ)",
+    "testHandledError": "ٹیسٹ خرابی بھیجیں",
+    "testHandledErrorSent": "ٹیسٹ خرابی بھیج دی گئی",
+    "testRenderError": "یہ اسکرین توڑیں",
+    "testJsCrash": "ایپ کریش کریں (JS)",
+    "testNativeCrash": "ایپ کریش کریں (نیٹو)"
   },
   "profile": {
     "title": "پروفائل",

@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { ListItem, Sheet, SheetContent } from '@/shared/ui';
-import { APP_ICONS } from '@/shared/constants';
+import { APP_ICONS, SHEET_NAMES } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { ms } from '@/shared/theme';
 
@@ -22,7 +22,7 @@ export const PostOptionsSheet: React.FC<PostOptionsSheetProps> = ({ bottomSheetR
   }, [bottomSheetRef, onDelete]);
 
   return (
-    <Sheet ref={bottomSheetRef as any} enableDynamicSizing enablePanDownToClose>
+    <Sheet name={SHEET_NAMES.POST_OPTIONS} ref={bottomSheetRef as any} enableDynamicSizing enablePanDownToClose>
       <SheetContent style={styles.content}>
         <ListItem
           icon={APP_ICONS.TRASH}

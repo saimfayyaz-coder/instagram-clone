@@ -93,7 +93,13 @@
     "sectionLogin": "Connexion",
     "logout": "Se déconnecter",
     "logoutConfirmTitle": "Se déconnecter de votre compte ?",
-    "logoutConfirmMessage": "Vous devrez vous reconnecter pour utiliser Instagram."
+    "logoutConfirmMessage": "Vous devrez vous reconnecter pour utiliser Instagram.",
+    "sectionMonitoringTest": "Test de surveillance (staging uniquement)",
+    "testHandledError": "Envoyer une erreur de test",
+    "testHandledErrorSent": "Erreur de test envoyée",
+    "testRenderError": "Casser cet écran",
+    "testJsCrash": "Faire planter l’app (JS)",
+    "testNativeCrash": "Faire planter l’app (natif)"
   },
   "profile": {
     "title": "Profil",

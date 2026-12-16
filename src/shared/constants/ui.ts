@@ -54,6 +54,20 @@ export const TEXT_WEIGHTS = {
 
 export type TextWeight = (typeof TEXT_WEIGHTS)[keyof typeof TEXT_WEIGHTS];
 
+// Names each bottom sheet in monitoring breadcrumbs ("CommentsSheet opened")
+export const SHEET_NAMES = {
+  ALBUM_SELECT: 'AlbumSelectSheet',
+  AVATAR_ACTION: 'AvatarActionSheet',
+  COMMENTS: 'CommentsSheet',
+  GENDER_SELECT: 'GenderSelectSheet',
+  LANGUAGE_SELECT: 'LanguageSelectSheet',
+  POST_OPTIONS: 'PostOptionsSheet',
+  PROFILE_LINKS: 'ProfileLinksSheet',
+  THEME_SELECT: 'ThemeSelectSheet',
+} as const;
+
+export type SheetName = (typeof SHEET_NAMES)[keyof typeof SHEET_NAMES];
+
 export const TOAST_TYPES = {
   DEFAULT: 'default',
   ERROR: 'error',

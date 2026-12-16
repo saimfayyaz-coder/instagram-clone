@@ -11,6 +11,7 @@ import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { ThemeSelectSheet, useThemeModeLabel } from '@/features/theme-select';
 import { LanguageSelectSheet } from '@/features/language-select';
 import { LogoutListItem } from '@/features/logout';
+import { MonitoringTestSection } from './MonitoringTestSection';
 
 export const SettingsMenuWidget: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -65,6 +66,8 @@ export const SettingsMenuWidget: React.FC = () => {
           testID={TEST_IDS.SETTINGS.LANGUAGE}
         />
       </ListSection>
+
+      <MonitoringTestSection />
 
       <ListSection title={t(TRANSLATION_KEYS.SETTINGS_SECTION_LOGIN)} last>
         <LogoutListItem />

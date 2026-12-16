@@ -93,7 +93,13 @@
     "sectionLogin": "Inicio de sesión",
     "logout": "Cerrar sesión",
     "logoutConfirmTitle": "¿Cerrar sesión en tu cuenta?",
-    "logoutConfirmMessage": "Tendrás que volver a iniciar sesión para usar Instagram."
+    "logoutConfirmMessage": "Tendrás que volver a iniciar sesión para usar Instagram.",
+    "sectionMonitoringTest": "Prueba de monitoreo (solo staging)",
+    "testHandledError": "Enviar un error de prueba",
+    "testHandledErrorSent": "Error de prueba enviado",
+    "testRenderError": "Romper esta pantalla",
+    "testJsCrash": "Cerrar la app (JS)",
+    "testNativeCrash": "Cerrar la app (nativo)"
   },
   "profile": {
     "title": "Perfil",

@@ -1,6 +1,7 @@
 import ImageEditor from '@react-native-community/image-editor';
 import { IMAGE_FORMATS, MEDIA_ERROR_CODES, MIME_TYPES } from '@/shared/constants';
 import { CropOptions, MediaAsset } from '@/shared/types/media.types';
+import { logger } from '@/shared/lib/monitoring';
 import { MediaError } from '../mediaError';
 import { CropRect } from './computeCropRect';
 
@@ -25,6 +26,13 @@ export const imageEditorCrop = {
         fileSize: result.size,
       };
     } catch (error) {
+      // Every crop screen goes through here, so it is reported once for all of them
+      logger.error('[media] Crop failed', {
+        error,
+        width: asset.width,
+        height: asset.height,
+        outputSize: options.size,
+      });
       throw new MediaError(MEDIA_ERROR_CODES.FAILED, (error as Error | null)?.message);
     }
   },

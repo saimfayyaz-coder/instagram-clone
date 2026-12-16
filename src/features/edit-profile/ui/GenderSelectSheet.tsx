@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ms } from '@/shared/theme';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { GenderType, GENDER_OPTIONS } from '@/entities/user';
+import { SHEET_NAMES } from '@/shared/constants';
 
 export interface GenderSelectSheetProps {
   bottomSheetRef: React.RefObject<BottomSheetModal | null>;
@@ -29,7 +30,7 @@ export const GenderSelectSheet: React.FC<GenderSelectSheetProps> = ({
   );
 
   return (
-    <Sheet ref={bottomSheetRef as any} enableDynamicSizing>
+    <Sheet name={SHEET_NAMES.GENDER_SELECT} ref={bottomSheetRef as any} enableDynamicSizing>
       <SheetContent style={styles.sheetContainer}>
         <SheetHeader title={t(TRANSLATION_KEYS.PROFILE_GENDER)} />
 
