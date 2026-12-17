@@ -27,6 +27,16 @@ export const MONITORING_CONFIG = {
   LOG_LEVEL_ORDER: [LOG_LEVELS.DEBUG, LOG_LEVELS.INFO, LOG_LEVELS.WARN, LOG_LEVELS.ERROR],
 } as const;
 
+export const ANALYTICS_CONFIG = {
+  API_KEY: config.posthogApiKey,
+  HOST: config.posthogHost,
+  // Events are sent in batches: after this many, or after the interval, whichever comes first
+  FLUSH_AT: 20,
+  FLUSH_INTERVAL_MS: 30000,
+  // Own MMKV instance, so clearing app storage never drops unsent events
+  STORAGE_ID: 'instagram-analytics',
+} as const;
+
 // Groups breadcrumbs in the steps shown before an error
 export const BREADCRUMB_CATEGORIES = {
   LOG: 'log',

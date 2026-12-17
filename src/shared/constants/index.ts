@@ -8,3 +8,4 @@ export * from './testIds';
 export * from './media';
 export * from './auth';
 export * from './i18n';
+export * from './analytics';

@@ -18,6 +18,7 @@ import { userReducer, type UserState } from '@/entities/user';
 import { postComposerReducer } from '@/features/create-post';
 import { errorInterceptorMiddleware } from './errorInterceptorMiddleware';
 import { authListenerMiddleware } from './authListenerMiddleware';
+import { analyticsMiddleware } from './analyticsMiddleware';
 
 const rootReducer = combineReducers({
   session: sessionReducer,
@@ -55,6 +56,7 @@ export const store = configureStore({
       baseApi.middleware,
       authListenerMiddleware.middleware,
       errorInterceptorMiddleware,
+      analyticsMiddleware,
     ),
 });
 

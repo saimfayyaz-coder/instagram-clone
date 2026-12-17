@@ -23,3 +23,14 @@ export interface MonitoringAdapter {
   // Hands over the navigation container ref so screen changes are tracked
   registerNavigation: (navigationRef: unknown) => void;
 }
+
+// Flat values only: analytics tools index event properties, they do not store nested objects
+export type AnalyticsProperties = Record<string, string | number | boolean | null>;
+
+// What a product analytics vendor (PostHog, ...) must provide
+export interface AnalyticsAdapter {
+  track: (event: string, properties?: AnalyticsProperties) => void;
+  screen: (name: string) => void;
+  identify: (userId: string) => void;
+  reset: () => void;
+}
