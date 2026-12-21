@@ -11,6 +11,7 @@ import { TRANSLATION_KEYS } from '../i18n/translationKeys';
 import { showAlert } from '../alert';
 import { showToast } from '../toast';
 import { takePhoto } from './camera';
+import { logger } from '@/shared/lib/monitoring';
 import { isMediaError } from './mediaError';
 import { ensurePermission, isPermissionUsable, openPermissionSettings } from './permissions';
 
@@ -33,6 +34,11 @@ const showCameraError = (error: unknown) => {
   if (code === MEDIA_ERROR_CODES.PERMISSION_BLOCKED || code === MEDIA_ERROR_CODES.PERMISSION_DENIED) {
     showCameraBlockedAlert();
     return;
+  }
+  if (code === MEDIA_ERROR_CODES.UNAVAILABLE) {
+    logger.warn('[media] Camera unavailable', { error });
+  } else {
+    logger.error('[media] Camera failed', { error, code });
   }
   showToast({
     message: i18n.t(

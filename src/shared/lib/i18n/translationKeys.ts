@@ -90,6 +90,12 @@ export enum TRANSLATION_KEYS {
   SETTINGS_LOGOUT = 'settings.logout',
   SETTINGS_LOGOUT_CONFIRM_TITLE = 'settings.logoutConfirmTitle',
   SETTINGS_LOGOUT_CONFIRM_MESSAGE = 'settings.logoutConfirmMessage',
+  SETTINGS_SECTION_MONITORING_TEST = 'settings.sectionMonitoringTest',
+  SETTINGS_TEST_HANDLED_ERROR = 'settings.testHandledError',
+  SETTINGS_TEST_HANDLED_ERROR_SENT = 'settings.testHandledErrorSent',
+  SETTINGS_TEST_RENDER_ERROR = 'settings.testRenderError',
+  SETTINGS_TEST_JS_CRASH = 'settings.testJsCrash',
+  SETTINGS_TEST_NATIVE_CRASH = 'settings.testNativeCrash',
 
   // Profile
   PROFILE_TITLE = 'profile.title',

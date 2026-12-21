@@ -1,11 +1,9 @@
-import { LOG_LEVELS, MONITORING_CONFIG, type LogLevel } from './config';
+import { BREADCRUMB_CATEGORIES, LOG_LEVELS, MONITORING_CONFIG, type LogLevel } from './config';
 import { monitoring } from './monitoring';
 import type { MonitoringContext } from './types';
 
 // Pass a caught error as `error` so it keeps its type and stack
 export type LogData = MonitoringContext & { error?: unknown };
-
-const LOG_CATEGORY = 'log';
 
 const isRemote = (level: LogLevel): boolean =>
   MONITORING_CONFIG.LOG_LEVEL_ORDER.indexOf(level) >=
@@ -28,7 +26,7 @@ const write = (level: LogLevel, message: string, data?: LogData): void => {
     return;
   }
 
-  monitoring.addBreadcrumb({ category: LOG_CATEGORY, message, level, data });
+  monitoring.addBreadcrumb({ category: BREADCRUMB_CATEGORIES.LOG, message, level, data });
 };
 
 // Use instead of console.*: debug stays on the device, info and warn become breadcrumbs

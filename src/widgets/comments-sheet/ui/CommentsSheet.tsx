@@ -15,7 +15,7 @@ import {
 } from '@/shared/ui';
 import { useTheme } from '@/shared/hooks';
 import { commonStyles } from '@/shared/theme';
-import { APP_ICONS, TEST_IDS } from '@/shared/constants';
+import { APP_ICONS, TEST_IDS, SHEET_NAMES } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { useAppSelector } from '@/app/store/hooks';
 import { findCachedPost } from '@/entities/post';
@@ -138,6 +138,7 @@ export const CommentsSheet: React.FC<CommentsSheetProps> = ({
 
   return (
     <Sheet
+      name={SHEET_NAMES.COMMENTS}
       ref={bottomSheetRef}
       snapPoints={snapPoints}
       onDismiss={onDismiss}

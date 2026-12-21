@@ -93,7 +93,13 @@
     "sectionLogin": "Login",
     "logout": "Log out",
     "logoutConfirmTitle": "Log out of your account?",
-    "logoutConfirmMessage": "You will need to log in again to use Instagram."
+    "logoutConfirmMessage": "You will need to log in again to use Instagram.",
+    "sectionMonitoringTest": "Monitoring test (staging only)",
+    "testHandledError": "Send a test error",
+    "testHandledErrorSent": "Test error sent",
+    "testRenderError": "Break this screen",
+    "testJsCrash": "Crash the app (JS)",
+    "testNativeCrash": "Crash the app (native)"
   },
   "profile": {
     "title": "Profile",

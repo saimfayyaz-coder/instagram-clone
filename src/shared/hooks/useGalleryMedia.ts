@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { MediaAlbum, MediaAsset } from '@/shared/types';
 import { GALLERY_CONFIG } from '@/shared/constants';
 import { getAlbums, getPhotos } from '@/shared/lib/media';
+import { logger } from '@/shared/lib/monitoring';
 
 const RECENTS_ALBUM: MediaAlbum = { title: GALLERY_CONFIG.RECENTS_ALBUM_TITLE };
 
@@ -23,7 +24,8 @@ export const useGalleryMedia = (isPermissionGranted: boolean) => {
     if (!isPermissionGranted) return;
     try {
       setAlbums([RECENTS_ALBUM, ...(await getAlbums())]);
-    } catch {
+    } catch (error) {
+      logger.warn('[gallery] Albums failed to load', { error });
       setAlbums([RECENTS_ALBUM]);
     }
   }, [isPermissionGranted]);
@@ -58,7 +60,8 @@ export const useGalleryMedia = (isPermissionGranted: boolean) => {
         } else {
           setPhotos(prev => [...prev, ...page.assets]);
         }
-      } catch {
+      } catch (error) {
+        logger.warn('[gallery] Photos failed to load', { error, isInitial });
         if (currentLoad === loadId.current && isInitial) {
           setPhotos([]);
         }

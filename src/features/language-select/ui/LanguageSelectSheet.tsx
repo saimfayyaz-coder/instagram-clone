@@ -8,6 +8,7 @@ import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { changeLanguage, AVAILABLE_LANGUAGES } from '@/shared/lib/i18n';
 
 import RNRestart from 'react-native-restart';
+import { SHEET_NAMES } from '@/shared/constants';
 
 export interface LanguageSelectSheetProps {
   onLanguageSelected?: (langCode: string) => void;
@@ -38,6 +39,7 @@ export const LanguageSelectSheet = forwardRef<BottomSheetModal, LanguageSelectSh
 
     return (
       <Sheet
+        name={SHEET_NAMES.LANGUAGE_SELECT}
         ref={ref}
         snapPoints={['45%', '65%']}
         onDismiss={onClose}

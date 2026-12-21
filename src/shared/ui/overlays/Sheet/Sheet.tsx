@@ -1,4 +1,4 @@
-import React, { forwardRef, useMemo, useCallback } from 'react';
+import React, { forwardRef, useMemo, useCallback, useRef } from 'react';
 import { StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import {
   BottomSheetBackdrop,
@@ -10,8 +10,12 @@ import {
 import { useReducedMotion, ReduceMotion } from 'react-native-reanimated';
 import { useTheme } from '@/shared/hooks/useTheme';
 import { ms } from '@/shared/theme';
+import { SheetName } from '@/shared/constants';
+import { BREADCRUMB_CATEGORIES, monitoring } from '@/shared/lib/monitoring';
 
 export interface SheetProps {
+  // Shown in monitoring breadcrumbs when the sheet opens and closes
+  name: SheetName;
   children: React.ReactNode;
   // Omit to size the sheet to its content
   snapPoints?: (string | number)[];
@@ -36,6 +40,7 @@ export interface SheetProps {
 export const Sheet = forwardRef<BottomSheetModal, SheetProps>(
   (
     {
+      name,
       children,
       snapPoints,
       index = 0,
@@ -63,15 +68,24 @@ export const Sheet = forwardRef<BottomSheetModal, SheetProps>(
 
     const isDynamicSizing = enableDynamicSizing ?? (resolvedSnapPoints === undefined);
 
+    // onChange fires on every snap change; only the first one after opening is an "opened" step
+    const isOpen = useRef(false);
+
     const handleDismiss = useCallback(() => {
+      isOpen.current = false;
+      monitoring.addBreadcrumb({ category: BREADCRUMB_CATEGORIES.SHEET, message: `${name} closed` });
       onDismiss?.();
-    }, [onDismiss]);
+    }, [name, onDismiss]);
 
     const handleChange = useCallback(
       (sheetIndex: number) => {
+        if (sheetIndex >= 0 && !isOpen.current) {
+          isOpen.current = true;
+          monitoring.addBreadcrumb({ category: BREADCRUMB_CATEGORIES.SHEET, message: `${name} opened` });
+        }
         onChange?.(sheetIndex);
       },
-      [onChange]
+      [name, onChange]
     );
 
     const renderBackdrop = useCallback(

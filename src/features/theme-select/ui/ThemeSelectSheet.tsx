@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Sheet, SheetContent, SheetHeader, ListItem } from '@/shared/ui';
 import { useTheme } from '@/shared/hooks';
 import { ms } from '@/shared/theme';
-import { TEST_IDS, ThemeMode } from '@/shared/constants';
+import { TEST_IDS, ThemeMode, SHEET_NAMES } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { THEME_MODE_OPTIONS } from '../model/themeModeOptions';
 
@@ -24,7 +24,7 @@ export const ThemeSelectSheet = forwardRef<BottomSheetModal>((_props, ref) => {
   );
 
   return (
-    <Sheet ref={ref} enableDynamicSizing enablePanDownToClose>
+    <Sheet name={SHEET_NAMES.THEME_SELECT} ref={ref} enableDynamicSizing enablePanDownToClose>
       <SheetContent style={styles.content}>
         <SheetHeader title={t(TRANSLATION_KEYS.SETTINGS_THEME)} />
 

@@ -7,6 +7,11 @@ import type { MonitoringAdapter } from './types';
 // Context passed to captureError lands under this key on the Sentry event
 const DETAILS_CONTEXT = 'details';
 
+// Screen names, screen load times and navigation breadcrumbs
+const navigationIntegration = Sentry.reactNavigationIntegration({
+  enableTimeToInitialDisplay: true,
+});
+
 const toSeverity = (level: LogLevel): Sentry.SeverityLevel =>
   level === LOG_LEVELS.WARN ? 'warning' : level;
 
@@ -42,6 +47,7 @@ export const initSentry = (): void => {
     replaysOnErrorSampleRate: MONITORING_CONFIG.REPLAYS_ON_ERROR_SAMPLE_RATE,
     replaysSessionSampleRate: MONITORING_CONFIG.REPLAYS_SESSION_SAMPLE_RATE,
     integrations: [
+      navigationIntegration,
       Sentry.mobileReplayIntegration({
         maskAllText: true,
         maskAllImages: true,
@@ -54,8 +60,12 @@ export const initSentry = (): void => {
 };
 
 export const sentryAdapter: MonitoringAdapter = {
-  captureError: (error, context) => {
-    Sentry.captureException(error, context && { contexts: { [DETAILS_CONTEXT]: context } });
+  captureError: (error, context, options) => {
+    Sentry.captureException(error, {
+      contexts: context && { [DETAILS_CONTEXT]: context },
+      fingerprint: options?.fingerprint,
+      tags: options?.tags,
+    });
   },
   addBreadcrumb: ({ category, message, level, data }) => {
     Sentry.addBreadcrumb({
@@ -68,7 +78,13 @@ export const sentryAdapter: MonitoringAdapter = {
   setUser: id => {
     Sentry.setUser(id === null ? null : { id });
   },
+  registerNavigation: navigationRef => {
+    navigationIntegration.registerNavigationContainer(navigationRef);
+  },
 };
+
+// Kills the app from native code; only for checking native crash reporting
+export const triggerNativeCrash = (): void => Sentry.nativeCrash();
 
 // Adds touch breadcrumbs and app start timing around the root component
 export const wrapWithSentry = <P extends Record<string, unknown>>(
