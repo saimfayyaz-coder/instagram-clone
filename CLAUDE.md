@@ -87,6 +87,7 @@ Layers, top to bottom; a layer imports only from layers below it:
 - Call shape: `logger.warn('[area] Short fixed message', { status, key, error })`. Keep the message fixed and put details in the object so errors group; pass a caught error as `error` to keep its stack.
 - Never log tokens, passwords, OTPs, emails or request bodies on purpose; the scrubber is a safety net.
 - Errors and breadcrumbs go through `monitoring` (`captureError`, `addBreadcrumb`, `setUser(id)`), never a vendor SDK directly. `setUser` takes the internal id only.
+- Product analytics (PostHog) goes through `analytics` from `@/shared/lib/monitoring`. Events are named in `ANALYTICS_EVENTS` (`object_action`, past tense) and sent from `app/store/analyticsMiddleware.ts` by RTK Query endpoint name; to track a new action, map its endpoint there. No content, ids or personal data in event properties.
 
 ## Naming
 

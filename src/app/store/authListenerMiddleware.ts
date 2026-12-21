@@ -2,7 +2,7 @@ import { createListenerMiddleware } from '@reduxjs/toolkit';
 import { clearSession, setAccessToken, authStorage } from '@/entities/session';
 import { setUser, selectCurrentUser, type UserState } from '@/entities/user';
 import { cancelPendingLikes } from '@/features/like-post';
-import { monitoring } from '@/shared/lib/monitoring';
+import { analytics, monitoring } from '@/shared/lib/monitoring';
 
 // RTK async thunks (including RTK Query endpoints) dispatch "<type>/fulfilled" on success
 const FULFILLED_ACTION_SUFFIX = '/fulfilled';
@@ -40,7 +40,7 @@ authListenerMiddleware.startListening({
   },
 });
 
-// 3. Monitoring user: follows the signed-in user through login, app restart (rehydrate) and logout
+// 3. Monitoring and analytics user: follows the signed-in user through login, app restart (rehydrate) and logout
 const currentUserId = (state: unknown): string | null =>
   selectCurrentUser(state as { user: UserState })?.id ?? null;
 
@@ -48,6 +48,12 @@ authListenerMiddleware.startListening({
   predicate: (_action, currentState, previousState) =>
     currentUserId(currentState) !== currentUserId(previousState),
   effect: (_action, listenerApi) => {
-    monitoring.setUser(currentUserId(listenerApi.getState()));
+    const userId = currentUserId(listenerApi.getState());
+    monitoring.setUser(userId);
+    if (userId) {
+      analytics.identify(userId);
+    } else {
+      analytics.reset();
+    }
   },
 });

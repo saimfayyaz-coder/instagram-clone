@@ -13,6 +13,8 @@ export const config = {
   applicationId: Config.APPLICATION_ID || 'com.instagram',
   // Empty in the dev flavor, which keeps monitoring off there
   sentryDsn: Config.SENTRY_DSN || '',
+  posthogApiKey: Config.POSTHOG_API_KEY || '',
+  posthogHost: Config.POSTHOG_HOST || '',
   isDev: Config.APP_ENV === APP_ENVS.DEVELOPMENT,
   isStage: Config.APP_ENV === APP_ENVS.STAGING,
   isProd: Config.APP_ENV === APP_ENVS.PRODUCTION,
