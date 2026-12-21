@@ -11,7 +11,7 @@ posts or auth state. Domain UI lives in `entities/*/ui`, `features/*/ui` or `wid
 | `layout/`     | `Screen`, `Container`, `Section`, `Stack`, `Row`, `Spacer`, `Divider`, `KeyboardScroll` |
 | `header/`     | `Header`, `HeaderBackButton`, `HeaderActionButton`, `headerActions`       |
 | `form/`       | `FormField`, `ErrorAlert`, `DividerWithText`                              |
-| `list/`       | `ListItem` (rows in lists and sheet options), `ListSection` (titled group), `Grid` (square-tile grid on FlashList) |
+| `list/`       | `ListItem` (rows in lists and sheet options), `ListSection` (titled group), `List` (vertical row list on FlashList), `Grid` (square-tile grid on FlashList), `useRecyclingState` |
 | `feedback/`   | `EmptyState`                                                              |
 | `overlays/`   | `Sheet`, `SheetContent`, `SheetHeader`, `SheetList`, `SheetFooter`, `ToastOverlay`, `AlertOverlay`, `LoadingHudOverlay` |
 | `templates/`  | Reusable screen templates: `AuthLayout`, `AuthStepLayout` (+ `AuthHeader`, `AuthFooter`, `AuthStepHeader`, `LanguageDropdownButton`) |
@@ -23,7 +23,7 @@ posts or auth state. Domain UI lives in `entities/*/ui`, `features/*/ui` or `wid
 - Inside `shared/ui`: import a specific group or file, never the root `@/shared/ui` barrel (cycles).
   Import `useTheme` from `@/shared/hooks/useTheme`, not the `@/shared/hooks` barrel.
 - Use `Text` and `Touchable` from the kit, not `Text`/`TouchableOpacity` from `react-native`.
-- Use `Grid` from the kit, not `@shopify/flash-list` directly.
+- Use `List`, `Grid` or `SheetList` from the kit, not `@shopify/flash-list` directly.
 
 ## Naming conventions
 
@@ -169,6 +169,30 @@ Group rows with `ListSection`: a gray caption title, rows inside the gutter, and
   onEndReached={loadMore}
 />
 ```
+
+### A long list of rows
+
+`List` is the vertical list for feeds and people lists (FlashList). It shows a spinner under the
+last row while `isLoadingMore`, and `footerComponent` otherwise.
+
+```tsx
+<List
+  data={posts}
+  keyExtractor={post => post.id}
+  renderItem={({ item }) => <PostCard post={item} />}
+  onEndReached={loadMore}
+  isLoadingMore={isLoadingMore}
+  emptyComponent={<EmptyState icon={APP_ICONS.IMAGES} title={t(KEYS.NO_POSTS)} />}
+  refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={refresh} />}
+/>
+```
+
+FlashList reuses a row's view for another item while scrolling, so local state in a row carries
+over to the next item. Keep it in `useRecyclingState(initial, [item.id])`, which resets per item.
+Pass `maintainVisibleContentPosition` only when the list opens mid-way (`initialScrollIndex`);
+otherwise new rows added at the top would stay hidden above the screen.
+
+Keep `FlatList` for short lists and horizontal paging (e.g. a post's image carousel).
 
 ### An empty state
 

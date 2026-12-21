@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useBottomSheetScrollableCreator } from '@gorhom/bottom-sheet';
-import { Loader } from '@/shared/ui/primitives/Loader';
+import { ListFooter } from '@/shared/ui/list/ListFooter';
 import { useTheme } from '@/shared/hooks/useTheme';
 
 export interface SheetListRenderItemInfo<T> {
@@ -24,6 +24,8 @@ export interface SheetListProps<T> {
   emptyComponent?: React.ReactElement | null;
   // Horizontal padding; defaults to theme.layout.sheetGutter
   gutter?: number;
+  // Space under the last row; defaults to theme.spacing.lg
+  paddingBottom?: number;
   testID?: string;
 }
 
@@ -39,6 +41,7 @@ export const SheetList = <T,>({
   isLoadingMore,
   emptyComponent,
   gutter,
+  paddingBottom,
   testID,
 }: SheetListProps<T>) => {
   const { theme } = useTheme();
@@ -56,13 +59,16 @@ export const SheetList = <T,>({
       onEndReached={onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}
       ListFooterComponent={
-        isLoadingMore ? <Loader style={{ paddingVertical: theme.spacing.lg }} /> : null
+        <ListFooter
+          isLoadingMore={isLoadingMore}
+          style={{ paddingVertical: theme.spacing.lg }}
+        />
       }
       ListEmptyComponent={emptyComponent}
       contentContainerStyle={{
         ...styles.content,
         paddingHorizontal: gutter ?? theme.layout.sheetGutter,
-        paddingBottom: theme.spacing.lg,
+        paddingBottom: paddingBottom ?? theme.spacing.lg,
       }}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}

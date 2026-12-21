@@ -1,7 +1,16 @@
-import React, { memo, useCallback, useState } from 'react';
+import React, { memo, useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Icon, Row, Section, Stack, Text, Touchable } from '@/shared/ui';
+import {
+  Avatar,
+  Icon,
+  Row,
+  Section,
+  Stack,
+  Text,
+  Touchable,
+  useRecyclingState,
+} from '@/shared/ui';
 import { useTheme } from '@/shared/hooks';
 import { hitSlop, spacing } from '@/shared/theme';
 import { ACCESSIBILITY_ROLES, APP_ICONS, TEST_IDS } from '@/shared/constants';
@@ -26,8 +35,9 @@ export interface PostCardProps {
 export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onToggleSave, onPressMore, onPressAuthor, onPressComment }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
+  // Lists reuse a card for another post; these reset when the post changes
+  const [activeIndex, setActiveIndex] = useRecyclingState(0, [post.id]);
+  const [isCaptionExpanded, setIsCaptionExpanded] = useRecyclingState(false, [post.id]);
 
   const handleToggleLike = useCallback(() => onToggleLike(post.id), [onToggleLike, post.id]);
   const handleToggleSave = useCallback(() => onToggleSave(post.id), [onToggleSave, post.id]);
@@ -39,7 +49,10 @@ export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onT
     }
   }, [onToggleLike, post.id, post.isLiked]);
 
-  const handleExpandCaption = useCallback(() => setIsCaptionExpanded(true), []);
+  const handleExpandCaption = useCallback(
+    () => setIsCaptionExpanded(true),
+    [setIsCaptionExpanded],
+  );
   const handlePressMore = useCallback(() => onPressMore?.(post), [onPressMore, post]);
   const handlePressAuthor = useCallback(() => onPressAuthor?.(post), [onPressAuthor, post]);
   const handlePressComment = useCallback(() => onPressComment?.(post), [onPressComment, post]);
@@ -94,7 +107,9 @@ export const PostCard: React.FC<PostCardProps> = memo(({ post, onToggleLike, onT
         </Row>
       </Section>
 
+      {/* Remounts per post, so a reused card starts on the first image with no heart showing */}
       <PostMediaCarousel
+        key={post.id}
         images={post.images}
         aspectRatio={post.aspectRatio}
         activeIndex={activeIndex}

@@ -38,13 +38,14 @@ Layers, top to bottom; a layer imports only from layers below it:
   <Divider />
 </Screen>
 ```
-- Presets: `fixed` (static or `FlatList`), `scroll`, `form` (keyboard-aware, use for any inputs).
+- Presets: `fixed` (static or a list), `scroll`, `form` (keyboard-aware, use for any inputs).
+- Long vertical lists use the kit `List` (FlashList); rows with local state reset it with `useRecyclingState(initial, [item.id])`. `FlatList` only for short lists and horizontal paging.
 - Templates: `AuthLayout` (login), `AuthStepLayout` (signup/otp/forgot/reset steps), `EditFieldLayout` (edit-profile fields).
 - Safe area: `Header` owns the top inset. Header-less screens pass `safeAreaEdges={['top']}`.
 - Horizontal padding comes from `Section`/`Container` (`layout.gutter`), never set per screen. Full-bleed parts (tab bars, grids, dividers) stay outside `Section`. Lists pad via `contentContainerStyle={{ paddingHorizontal: layout.gutter }}`.
 - Horizontal layout: `<Row>` (= `commonStyles.rowCenter`), `<Row justify="space-between">` (= `rowBetween`). Equal gaps: `Stack`/`Row gap="sm|md|…"`. One-off gap: `<Spacer size="…" />`.
 - Rows in lists and sheet options: `ListItem` (`icon`/`left`, `title`/`subtitle`, `selected`, `chevron`, `destructive`, `divider`). Empty screens: `EmptyState`.
-- Sheets: `<Sheet>` + `<SheetContent>` (direct child, applies `layout.sheetGutter`) + `<SheetHeader title=… />`. Long lists: `BottomSheetFlatList`.
+- Sheets: `<Sheet>` + `<SheetContent>` (direct child, applies `layout.sheetGutter`) + `<SheetHeader title=… />`. Long lists: `SheetList`.
 - Headers: `Header` props `title` | `leftTitle` | `center`, `onBack` + `backIcon={HEADER_BACK_ICON.CLOSE}`, `rightActions={[headerActions.menu(fn)]}`, `left`/`right` slots.
 
 **Kit imports**
