@@ -11,6 +11,8 @@ export const config = {
   appName: Config.APP_NAME || 'Instagram',
   apiUrl: Config.API_URL || 'https://insta-backend-xi.vercel.app/api',
   applicationId: Config.APPLICATION_ID || 'com.instagram',
+  // Empty in the dev flavor, which keeps monitoring off there
+  sentryDsn: Config.SENTRY_DSN || '',
   isDev: Config.APP_ENV === APP_ENVS.DEVELOPMENT,
   isStage: Config.APP_ENV === APP_ENVS.STAGING,
   isProd: Config.APP_ENV === APP_ENVS.PRODUCTION,

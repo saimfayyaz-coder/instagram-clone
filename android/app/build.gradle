@@ -13,6 +13,11 @@ project.ext.envConfigFiles = [
 
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
+// Uploads source maps to Sentry on release builds; skipped without the local, git-ignored sentry.properties
+if (rootProject.file("sentry.properties").exists()) {
+    apply from: "../../node_modules/@sentry/react-native/sentry.gradle"
+}
+
 // Release key settings live only on the maintainer's machine; without them release builds use the debug key
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()

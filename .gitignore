@@ -98,3 +98,5 @@ yarn-error.log
 .hot-updater/log
 # OTA bundle build output from hot-updater deploy
 /dist/
+# Sentry upload settings with the auth token (local only)
+android/sentry.properties

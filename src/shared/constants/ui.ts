@@ -128,6 +128,7 @@ export const APP_ICONS = {
   REFRESH: 'refresh',
   SEARCH: 'search-outline',
   PEOPLE: 'people-outline',
+  ALERT: 'alert-circle-outline',
 } as const;
 
 export type AppIconName = (typeof APP_ICONS)[keyof typeof APP_ICONS];

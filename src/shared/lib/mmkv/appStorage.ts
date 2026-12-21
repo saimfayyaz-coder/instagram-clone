@@ -1,4 +1,5 @@
 import { createMMKV } from 'react-native-mmkv';
+import { logger } from '@/shared/lib/monitoring';
 
 export const appStorage = createMMKV({
   id: 'instagram-app-storage',
@@ -16,10 +17,7 @@ export const storage = {
     try {
       appStorage.set(key, JSON.stringify(value));
     } catch (error) {
-      console.warn(
-        `[storage] Failed to stringify object for key: ${key}`,
-        error,
-      );
+      logger.warn('[storage] Failed to stringify object', { key, error });
     }
   },
   getObject: <T>(key: string): T | undefined => {
@@ -28,7 +26,7 @@ export const storage = {
     try {
       return JSON.parse(json) as T;
     } catch (error) {
-      console.warn(`[storage] Failed to parse object for key: ${key}`, error);
+      logger.warn('[storage] Failed to parse object', { key, error });
       return undefined;
     }
   },
