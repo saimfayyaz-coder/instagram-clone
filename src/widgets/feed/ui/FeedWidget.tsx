@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
-import { FlatList, ListRenderItem, RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { EmptyState, Loader, Text } from '@/shared/ui';
+import { EmptyState, List, ListRenderItemInfo, Text } from '@/shared/ui';
 import { useTheme } from '@/shared/hooks';
 import { commonStyles, layout, spacing } from '@/shared/theme';
 import { APP_ICONS, TEST_IDS } from '@/shared/constants';
@@ -32,8 +32,8 @@ export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onPressCo
     toggleSave,
   } = useFeed();
 
-  const renderPost: ListRenderItem<Post> = useCallback(
-    ({ item }) => (
+  const renderPost = useCallback(
+    ({ item }: ListRenderItemInfo<Post>) => (
       <PostCard
         post={item}
         onToggleLike={toggleLike}
@@ -45,7 +45,7 @@ export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onPressCo
     [onPressAuthor, onPressComment, toggleLike, toggleSave],
   );
 
-  const renderEmpty = useCallback(() => {
+  const renderEmpty = () => {
     if (isError) {
       return (
         <EmptyState
@@ -67,23 +67,16 @@ export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onPressCo
         style={commonStyles.flex1}
       />
     );
-  }, [isError, onFindPeople, refresh, t]);
+  };
 
-  const renderFooter = useCallback(() => {
-    if (isLoadingMore) {
-      return <Loader style={styles.footer} />;
-    }
-    if (!hasMore && posts.length > 0) {
-      return (
-        <View style={styles.footer}>
-          <Text variant="caption" align="center">
-            {t(TRANSLATION_KEYS.FEED_ALL_CAUGHT_UP)}
-          </Text>
-        </View>
-      );
-    }
-    return null;
-  }, [isLoadingMore, hasMore, posts.length, t]);
+  const caughtUpFooter =
+    !hasMore && posts.length > 0 ? (
+      <View style={styles.footer}>
+        <Text variant="caption" align="center">
+          {t(TRANSLATION_KEYS.FEED_ALL_CAUGHT_UP)}
+        </Text>
+      </View>
+    ) : null;
 
   if (isLoading) {
     return (
@@ -96,16 +89,16 @@ export const FeedWidget: React.FC<FeedWidgetProps> = ({ onPressAuthor, onPressCo
   }
 
   return (
-    <FlatList
+    <List
       data={posts}
       keyExtractor={item => item.id}
       renderItem={renderPost}
       onEndReached={loadMore}
       onEndReachedThreshold={FEED_CONFIG.END_REACHED_THRESHOLD}
-      ListFooterComponent={renderFooter}
-      ListEmptyComponent={renderEmpty}
+      isLoadingMore={isLoadingMore}
+      footerComponent={caughtUpFooter}
+      emptyComponent={renderEmpty()}
       contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
       refreshControl={
         <RefreshControl
           refreshing={isRefreshing}

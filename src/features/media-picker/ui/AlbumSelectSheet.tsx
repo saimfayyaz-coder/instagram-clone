@@ -1,14 +1,11 @@
 import React, { useCallback, useMemo } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { Sheet, SheetHeader, ListItem, Icon } from '@/shared/ui';
-import {
-  BottomSheetModal,
-  BottomSheetFlatList,
-} from '@gorhom/bottom-sheet';
+import { Sheet, SheetHeader, SheetList, ListItem, Icon } from '@/shared/ui';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/shared/hooks';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
-import { ms, commonStyles, iconSize, layout } from '@/shared/theme';
+import { ms, commonStyles, iconSize, layout, spacing } from '@/shared/theme';
 import { APP_ICONS, GALLERY_CONFIG, SHEET_NAMES } from '@/shared/constants';
 import { MediaAlbum } from '@/shared/types';
 
@@ -84,11 +81,14 @@ export const AlbumSelectSheet: React.FC<AlbumSelectSheetProps> = ({
       <View style={[commonStyles.flex1, styles.container]}>
         <SheetHeader title={t(TRANSLATION_KEYS.MEDIA_PICKER_ALBUMS)} />
 
-        <BottomSheetFlatList
+        <SheetList
           data={albums}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          contentContainerStyle={styles.listContent}
+          extraData={selectedAlbum}
+          // The container already pads the sides, header included
+          gutter={0}
+          paddingBottom={spacing.xxl}
         />
       </View>
     </Sheet>
@@ -98,9 +98,6 @@ export const AlbumSelectSheet: React.FC<AlbumSelectSheetProps> = ({
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: layout.sheetGutter,
-  },
-  listContent: {
-    paddingBottom: ms(32),
   },
   albumIconBox: {
     width: ms(48),
