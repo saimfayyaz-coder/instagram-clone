@@ -81,3 +81,15 @@ jest.mock('react-native-localize', () => ({
 jest.mock('react-native-reanimated', () =>
   require('react-native-reanimated/mock'),
 );
+
+jest.mock('@react-native-firebase/messaging', () => ({
+  getMessaging: jest.fn(() => ({})),
+  getToken: jest.fn().mockResolvedValue('test-push-token'),
+  deleteToken: jest.fn().mockResolvedValue(undefined),
+  onTokenRefresh: jest.fn(() => jest.fn()),
+  onMessage: jest.fn(() => jest.fn()),
+  setBackgroundMessageHandler: jest.fn(),
+  onNotificationOpenedApp: jest.fn(() => jest.fn()),
+  getInitialNotification: jest.fn().mockResolvedValue(null),
+}));
+jest.mock('react-native-notify-kit', () => require('react-native-notify-kit/jest-mock'));

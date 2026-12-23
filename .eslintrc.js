@@ -12,7 +12,7 @@ module.exports = {
     {
       // App code uses the UI kit; only shared/ui may wrap React Native primitives
       files: ['src/**/*.ts', 'src/**/*.tsx'],
-      excludedFiles: ['src/shared/ui/**'],
+      excludedFiles: ['src/shared/ui/**', 'src/shared/lib/push/**'],
       rules: {
         'no-restricted-imports': [
           'error',
@@ -32,6 +32,10 @@ module.exports = {
               {
                 group: ['@/shared/components', '@/shared/components/*'],
                 message: 'shared/components was replaced by @/shared/ui.',
+              },
+              {
+                group: ['@react-native-firebase/*', 'react-native-notify-kit'],
+                message: 'Use @/shared/lib/push.',
               },
             ],
           },
