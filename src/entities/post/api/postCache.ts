@@ -24,14 +24,18 @@ export const updateCachedPost = (
   state: ApiState,
   postId: string,
   change: (post: Post) => void,
-) =>
-  patchEveryPostList(dispatch, state, draft =>
+) => [
+  ...patchEveryPostList(dispatch, state, draft =>
     draft.pages.forEach(page =>
       page.posts.forEach(post => {
         if (post.id === postId) change(post);
       }),
     ),
-  );
+  ),
+  ...(postApi.util.selectCachedArgsForQuery(state, 'getPost').includes(postId)
+    ? [dispatch(postApi.util.updateQueryData('getPost', postId, change))]
+    : []),
+];
 
 // Drops a post from every cached list, e.g. once the server says it's gone
 export const removeCachedPost = (dispatch: ApiDispatch, state: ApiState, postId: string) =>
@@ -43,6 +47,8 @@ export const removeCachedPost = (dispatch: ApiDispatch, state: ApiState, postId:
 
 // The first cached copy of a post, as the screen shows it now
 export const findCachedPost = (state: ApiState, postId: string): Post | undefined => {
+  const single = postApi.endpoints.getPost.select(postId)(state).data;
+  if (single) return single;
   const lists = [
     postApi.endpoints.getFeed.select(undefined)(state).data,
     ...postApi.util
