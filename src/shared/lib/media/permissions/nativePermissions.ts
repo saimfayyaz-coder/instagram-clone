@@ -46,7 +46,17 @@ const androidPhotoPermission = (): Permission =>
 
 const hasPartialPhotoAccess = ANDROID_VERSION >= ANDROID_API_LEVELS.UPSIDE_DOWN_CAKE;
 
+const needsNotificationPermission = ANDROID_VERSION >= ANDROID_API_LEVELS.TIRAMISU;
+
 const checkAndroid = async (kind: PermissionKind): Promise<PermissionState> => {
+  if (kind === PERMISSION_KINDS.NOTIFICATIONS) {
+    if (!needsNotificationPermission) return PERMISSION_STATES.GRANTED;
+    const granted = await PermissionsAndroid.check(
+      PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+    );
+    return granted ? PERMISSION_STATES.GRANTED : PERMISSION_STATES.DENIED;
+  }
+
   if (kind === PERMISSION_KINDS.CAMERA) {
     const granted = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.CAMERA);
     return granted ? PERMISSION_STATES.GRANTED : PERMISSION_STATES.DENIED;
@@ -63,6 +73,13 @@ const checkAndroid = async (kind: PermissionKind): Promise<PermissionState> => {
 };
 
 const requestAndroid = async (kind: PermissionKind): Promise<PermissionState> => {
+  if (kind === PERMISSION_KINDS.NOTIFICATIONS) {
+    if (!needsNotificationPermission) return PERMISSION_STATES.GRANTED;
+    return fromAndroidResult(
+      await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS),
+    );
+  }
+
   if (kind === PERMISSION_KINDS.CAMERA) {
     return fromAndroidResult(
       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA),
@@ -88,15 +105,19 @@ const requestAndroid = async (kind: PermissionKind): Promise<PermissionState> =>
 };
 
 // iOS camera access is asked by the camera itself when it opens
-const checkIos = async (kind: PermissionKind): Promise<PermissionState> =>
-  kind === PERMISSION_KINDS.CAMERA
+const checkIos = async (kind: PermissionKind): Promise<PermissionState> => {
+  if (kind === PERMISSION_KINDS.NOTIFICATIONS) return PERMISSION_STATES.BLOCKED;
+  return kind === PERMISSION_KINDS.CAMERA
     ? PERMISSION_STATES.GRANTED
     : IOS_STATUS_MAP[await iosReadGalleryPermission(IOS_READ_WRITE)];
+};
 
-const requestIos = async (kind: PermissionKind): Promise<PermissionState> =>
-  kind === PERMISSION_KINDS.CAMERA
+const requestIos = async (kind: PermissionKind): Promise<PermissionState> => {
+  if (kind === PERMISSION_KINDS.NOTIFICATIONS) return PERMISSION_STATES.BLOCKED;
+  return kind === PERMISSION_KINDS.CAMERA
     ? PERMISSION_STATES.GRANTED
     : IOS_STATUS_MAP[await iosRequestReadWriteGalleryPermission()];
+};
 
 export const nativePermissions = {
   check: (kind: PermissionKind): Promise<PermissionState> =>

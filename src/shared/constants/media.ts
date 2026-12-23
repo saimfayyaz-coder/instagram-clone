@@ -37,6 +37,7 @@ export type MediaErrorCode = (typeof MEDIA_ERROR_CODES)[keyof typeof MEDIA_ERROR
 export const PERMISSION_KINDS = {
   CAMERA: 'camera',
   PHOTOS: 'photos',
+  NOTIFICATIONS: 'notifications',
 } as const;
 
 export type PermissionKind = (typeof PERMISSION_KINDS)[keyof typeof PERMISSION_KINDS];
