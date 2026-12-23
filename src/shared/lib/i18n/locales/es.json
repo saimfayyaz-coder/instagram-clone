@@ -305,5 +305,11 @@
     "noResults": "No hay resultados para \"{{query}}\"",
     "failed": "No se pudo buscar ahora.",
     "clear": "Borrar búsqueda"
+  },
+  "notifications": {
+    "channelLikes": "Me gusta",
+    "channelComments": "Comentarios",
+    "channelFollows": "Nuevos seguidores",
+    "channelGeneral": "Otras"
   }
 }

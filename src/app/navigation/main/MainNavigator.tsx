@@ -11,10 +11,14 @@ import { CropPhotoPage } from '@/pages/main/media';
 import { PostDetailPage, UserPostsFeedPage } from '@/pages/main/posts';
 import { CreatePostSelectPage, CreatePostDetailsPage } from '@/pages/main/create-post';
 import { FollowListPage } from '@/pages/main/follow-list';
+import { usePushNavigation, usePushNotifications } from '@/features/push-notifications';
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
 
 export const MainNavigator: React.FC = () => {
+  usePushNotifications();
+  usePushNavigation();
+
   return (
     <Stack.Navigator
       screenOptions={{

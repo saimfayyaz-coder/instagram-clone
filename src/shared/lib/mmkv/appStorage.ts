@@ -8,6 +8,7 @@ export const appStorage = createMMKV({
 export const STORAGE_KEYS = {
   THEME_MODE: 'app:themeMode',
   LANGUAGE: 'app:language',
+  PUSH_PERMISSION_ASKED: 'push:permissionAsked',
 } as const;
 
 export const storage = {

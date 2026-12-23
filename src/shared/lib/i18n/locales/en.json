@@ -305,5 +305,11 @@
     "noResults": "No results for \"{{query}}\"",
     "failed": "Couldn't search right now.",
     "clear": "Clear search"
+  },
+  "notifications": {
+    "channelLikes": "Likes",
+    "channelComments": "Comments",
+    "channelFollows": "New followers",
+    "channelGeneral": "Other"
   }
 }

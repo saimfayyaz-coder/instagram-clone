@@ -305,5 +305,11 @@
     "noResults": "\"{{query}}\" کے لیے کوئی نتیجہ نہیں",
     "failed": "ابھی تلاش نہیں ہو سکی۔",
     "clear": "تلاش صاف کریں"
+  },
+  "notifications": {
+    "channelLikes": "پسندیدگیاں",
+    "channelComments": "تبصرے",
+    "channelFollows": "نئے فالوورز",
+    "channelGeneral": "دیگر"
   }
 }
