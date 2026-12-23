@@ -3,6 +3,7 @@
  */
 
 import './src/app/lib/startMonitoring';
+import './src/app/lib/startPush';
 import { AppRegistry, LogBox } from 'react-native';
 import App from './App';
 import { name as appName } from './app.json';
