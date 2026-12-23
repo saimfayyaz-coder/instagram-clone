@@ -210,6 +210,12 @@ export enum TRANSLATION_KEYS {
   POST_DETAIL_TITLE = 'post.detailTitle',
   POST_DETAIL_LOAD_FAILED = 'post.detailLoadFailed',
 
+  // Push notification channels (Android settings)
+  NOTIFICATIONS_CHANNEL_LIKES = 'notifications.channelLikes',
+  NOTIFICATIONS_CHANNEL_COMMENTS = 'notifications.channelComments',
+  NOTIFICATIONS_CHANNEL_FOLLOWS = 'notifications.channelFollows',
+  NOTIFICATIONS_CHANNEL_GENERAL = 'notifications.channelGeneral',
+
   // Comments
   COMMENTS_TITLE = 'comments.title',
   COMMENTS_PLACEHOLDER = 'comments.placeholder',

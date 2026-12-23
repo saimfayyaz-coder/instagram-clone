@@ -305,5 +305,11 @@
     "noResults": "Aucun résultat pour « {{query}} »",
     "failed": "Recherche impossible pour le moment.",
     "clear": "Effacer la recherche"
+  },
+  "notifications": {
+    "channelLikes": "J'aime",
+    "channelComments": "Commentaires",
+    "channelFollows": "Nouveaux abonnés",
+    "channelGeneral": "Autres"
   }
 }
