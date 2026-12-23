@@ -37,8 +37,6 @@ export const USER_POSTS_CONFIG = {
   GRID_SKELETON_ROWS: 4,
   // Skeleton cards on a user's post feed while it loads
   FEED_SKELETON_POSTS: 2,
-  // Least posts the user's post feed renders on open
-  FEED_MIN_INITIAL_RENDER: 3,
 } as const;
 
 export const FEED_CONFIG = {

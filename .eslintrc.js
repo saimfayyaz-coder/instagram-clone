@@ -25,7 +25,7 @@ module.exports = {
               },
               {
                 name: '@shopify/flash-list',
-                message: 'Use Grid from @/shared/ui.',
+                message: 'Use List, Grid or SheetList (and useRecyclingState) from @/shared/ui.',
               },
             ],
             patterns: [

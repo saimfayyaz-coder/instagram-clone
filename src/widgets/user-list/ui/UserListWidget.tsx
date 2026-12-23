@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from 'react';
-import { FlatList, ListRenderItem, RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, View } from 'react-native';
 import { USER_LIST_CONFIG, UserListItem, UserListItemSkeleton, UserSummary } from '@/entities/user';
 import { FollowButton, useFollowToggle } from '@/features/follow-user';
-import { EmptyState, Loader } from '@/shared/ui';
+import { EmptyState, List, ListRenderItemInfo } from '@/shared/ui';
 import { useTheme } from '@/shared/hooks';
 import { AppIconName, TEST_IDS } from '@/shared/constants';
-import { layout, ms, spacing } from '@/shared/theme';
+import { layout, ms } from '@/shared/theme';
 
 export interface UserListWidgetProps {
   users: UserSummary[];
@@ -52,8 +52,8 @@ export const UserListWidget: React.FC<UserListWidgetProps> = ({
     }
   }, [onRefresh]);
 
-  const renderUser: ListRenderItem<UserSummary> = useCallback(
-    ({ item }) => (
+  const renderUser = useCallback(
+    ({ item }: ListRenderItemInfo<UserSummary>) => (
       <UserListItem
         user={item}
         onPress={onPressUser}
@@ -73,7 +73,7 @@ export const UserListWidget: React.FC<UserListWidgetProps> = ({
     [currentUserId, onPressUser, toggleFollow],
   );
 
-  const renderEmpty = useCallback(() => {
+  const renderEmpty = () => {
     if (isLoading) {
       return (
         <View>
@@ -94,24 +94,20 @@ export const UserListWidget: React.FC<UserListWidgetProps> = ({
       );
     }
     return <EmptyState icon={emptyIcon} title={emptyTitle} subtitle={emptySubtitle} />;
-  }, [emptyIcon, emptySubtitle, emptyTitle, errorTitle, isError, isLoading, onRetry, retryLabel]);
-
-  const renderFooter = useCallback(
-    () => (isLoadingMore ? <Loader style={styles.status} /> : null),
-    [isLoadingMore],
-  );
+  };
 
   return (
-    <FlatList
+    <List
       data={users}
       keyExtractor={item => item.id}
       renderItem={renderUser}
-      ListEmptyComponent={renderEmpty}
-      ListFooterComponent={renderFooter}
+      emptyComponent={renderEmpty()}
+      isLoadingMore={isLoadingMore}
       onEndReached={onLoadMore}
       onEndReachedThreshold={0.5}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
+      showsVerticalScrollIndicator
       contentContainerStyle={styles.content}
       testID={TEST_IDS.USER_LIST.LIST}
       refreshControl={
@@ -136,8 +132,5 @@ const styles = StyleSheet.create({
   },
   followButton: {
     minWidth: ms(104),
-  },
-  status: {
-    paddingVertical: spacing.xl,
   },
 });

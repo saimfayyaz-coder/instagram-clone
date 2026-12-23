@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import {
   Post,
@@ -11,7 +11,7 @@ import {
 } from '@/entities/post';
 import { useLikeToggle } from '@/features/like-post';
 import { PostOptionsSheet, useDeletePost } from '@/features/delete-post';
-import { Loader } from '@/shared/ui';
+import { List, ListRenderItemInfo } from '@/shared/ui';
 import { layout, spacing } from '@/shared/theme';
 import { TEST_IDS } from '@/shared/constants';
 
@@ -32,9 +32,7 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
   onDeleted,
   onPressComment,
 }) => {
-  const listRef = useRef<FlatList<Post>>(null);
   const optionsSheetRef = useRef<BottomSheetModal>(null);
-  const hasScrolledToInitial = useRef(false);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   // Kept while the screen closes, so the deleted post doesn't vanish from under the user
   const [closingPosts, setClosingPosts] = useState<Post[] | null>(null);
@@ -47,26 +45,6 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
   // Fixed on first render so later pages don't move the starting point
   const [initialIndex] = useState(() =>
     Math.max(0, cachedPosts.findIndex(post => post.id === initialPostId)),
-  );
-
-  const scrollToInitialPost = useCallback(() => {
-    if (hasScrolledToInitial.current || initialIndex === 0 || posts.length <= initialIndex) return;
-    hasScrolledToInitial.current = true;
-    listRef.current?.scrollToIndex({ index: initialIndex, animated: false });
-  }, [initialIndex, posts.length]);
-
-  // Rows above the target weren't measured yet: jump close, then retry once they are
-  const handleScrollToIndexFailed = useCallback(
-    (info: { index: number; averageItemLength: number }) => {
-      listRef.current?.scrollToOffset({
-        offset: info.averageItemLength * info.index,
-        animated: false,
-      });
-      requestAnimationFrame(() =>
-        listRef.current?.scrollToIndex({ index: info.index, animated: false }),
-      );
-    },
-    [],
   );
 
   const handlePressMore = useCallback((post: Post) => {
@@ -82,8 +60,8 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
     });
   }, [confirmDelete, onDeleted, posts, selectedPost]);
 
-  const renderPost: ListRenderItem<Post> = useCallback(
-    ({ item }) => (
+  const renderPost = useCallback(
+    ({ item }: ListRenderItemInfo<Post>) => (
       <PostCard
         post={item}
         onToggleLike={toggleLike}
@@ -93,11 +71,6 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
       />
     ),
     [handlePressMore, isOwnPosts, onPressComment, toggleLike, toggleSave],
-  );
-
-  const renderFooter = useCallback(
-    () => (isLoadingMore ? <Loader style={styles.footer} /> : null),
-    [isLoadingMore],
   );
 
   if (isLoading) {
@@ -112,19 +85,17 @@ export const UserPostsFeedWidget: React.FC<UserPostsFeedWidgetProps> = ({
 
   return (
     <>
-      <FlatList
-        ref={listRef}
+      <List
         data={closingPosts ?? posts}
         keyExtractor={item => item.id}
         renderItem={renderPost}
-        initialNumToRender={Math.max(initialIndex + 1, USER_POSTS_CONFIG.FEED_MIN_INITIAL_RENDER)}
-        onContentSizeChange={scrollToInitialPost}
-        onScrollToIndexFailed={handleScrollToIndexFailed}
+        initialScrollIndex={initialIndex}
+        // Keeps the tapped post in place while the cards above it get measured
+        maintainVisibleContentPosition
         onEndReached={loadMore}
         onEndReachedThreshold={1}
-        ListFooterComponent={renderFooter}
+        isLoadingMore={isLoadingMore}
         contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
         testID={TEST_IDS.POST.USER_POSTS_LIST}
       />
 
@@ -139,9 +110,6 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: spacing.sm,
     paddingBottom: layout.screenBottom,
-  },
-  footer: {
-    paddingVertical: spacing.xl,
   },
   skeleton: {
     flex: 1,
