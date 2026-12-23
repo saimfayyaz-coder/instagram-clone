@@ -88,6 +88,7 @@ Layers, top to bottom; a layer imports only from layers below it:
 - Call shape: `logger.warn('[area] Short fixed message', { status, key, error })`. Keep the message fixed and put details in the object so errors group; pass a caught error as `error` to keep its stack.
 - Never log tokens, passwords, OTPs, emails or request bodies on purpose; the scrubber is a safety net.
 - Errors and breadcrumbs go through `monitoring` (`captureError`, `addBreadcrumb`, `setUser(id)`), never a vendor SDK directly. `setUser` takes the internal id only.
+- Push notifications (Android only) go through `@/shared/lib/push`, never `@react-native-firebase/*` or `react-native-notify-kit` directly (lint error). Firebase delivers; notify-kit shows pushes while the app is open and reports taps. `features/push-notifications` asks for permission once per install, registers the token while signed in, creates the channels and opens the tapped target (`usePushNotifications` + `usePushNavigation` in `MainNavigator`); `stopPushNotifications` runs on sign-out. Notification types and channel ids live in `entities/notification` and must match the server's `utils/notificationTypes.js`.
 - Product analytics (PostHog) goes through `analytics` from `@/shared/lib/monitoring`. Events are named in `ANALYTICS_EVENTS` (`object_action`, past tense) and sent from `app/store/analyticsMiddleware.ts` by RTK Query endpoint name; to track a new action, map its endpoint there. No content, ids or personal data in event properties.
 
 ## Naming
