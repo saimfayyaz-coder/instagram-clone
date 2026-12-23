@@ -76,6 +76,7 @@ export const API_ENDPOINTS = {
     RESEND_OTP: '/auth/resend-otp',
     FORGOT_PASSWORD: '/auth/forgot-password',
     RESET_PASSWORD: '/auth/reset-password',
+    DEVICE_TOKEN: '/auth/me/device-token',
   },
   USERS: {
     PROFILE: '/users/profile',
@@ -99,6 +100,11 @@ export const API_ENDPOINTS = {
   },
   MEDIA: {
     POST_IMAGES: '/media/images',
+  },
+  NOTIFICATIONS: {
+    LIST: '/notifications',
+    UNREAD_COUNT: '/notifications/unread-count',
+    READ_ALL: '/notifications/read-all',
   },
 } as const;
 
