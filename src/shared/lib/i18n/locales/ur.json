@@ -253,7 +253,9 @@
     "deleteConfirmMessage": "آپ یہ پوسٹ واپس نہیں لا سکیں گے۔",
     "deleted": "پوسٹ حذف ہو گئی۔",
     "deleteFailedTitle": "پوسٹ حذف نہیں ہو سکی",
-    "loadFailed": "پوسٹس لوڈ نہیں ہو سکیں۔"
+    "loadFailed": "پوسٹس لوڈ نہیں ہو سکیں۔",
+    "detailTitle": "پوسٹ",
+    "detailLoadFailed": "یہ پوسٹ لوڈ نہیں ہو سکی۔"
   },
   "comments": {
     "title": "تبصرے",

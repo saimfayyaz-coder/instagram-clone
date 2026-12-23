@@ -253,7 +253,9 @@
     "deleteConfirmMessage": "You won't be able to restore this post.",
     "deleted": "Post deleted.",
     "deleteFailedTitle": "Couldn't delete post",
-    "loadFailed": "Couldn't load posts."
+    "loadFailed": "Couldn't load posts.",
+    "detailTitle": "Post",
+    "detailLoadFailed": "Couldn't load this post."
   },
   "comments": {
     "title": "Comments",
