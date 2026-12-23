@@ -253,7 +253,9 @@
     "deleteConfirmMessage": "Vous ne pourrez pas restaurer cette publication.",
     "deleted": "Publication supprimée.",
     "deleteFailedTitle": "Impossible de supprimer la publication",
-    "loadFailed": "Impossible de charger les publications."
+    "loadFailed": "Impossible de charger les publications.",
+    "detailTitle": "Publication",
+    "detailLoadFailed": "Impossible de charger cette publication."
   },
   "comments": {
     "title": "Commentaires",

@@ -41,6 +41,7 @@ export const MAIN_ROUTES = {
   CREATE_POST_SELECT: 'CreatePostSelect',
   CREATE_POST_DETAILS: 'CreatePostDetails',
   FOLLOW_LIST: 'FollowList',
+  POST_DETAIL: 'PostDetail',
 } as const;
 
 export type MainRoute = (typeof MAIN_ROUTES)[keyof typeof MAIN_ROUTES];

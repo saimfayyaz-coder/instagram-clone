@@ -77,6 +77,7 @@ export const TEST_IDS = {
     MORE_BUTTON: 'post-more-button',
     DELETE_OPTION: 'post-delete-option',
     USER_POSTS_LIST: 'user-posts-list',
+    DETAIL: 'post-detail',
   },
   CROP_PHOTO: {
     DONE: 'crop-photo-done',

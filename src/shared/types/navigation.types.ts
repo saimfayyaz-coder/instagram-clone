@@ -47,6 +47,7 @@ export type MainStackParamList = {
   [MAIN_ROUTES.CREATE_POST_SELECT]: undefined;
   [MAIN_ROUTES.CREATE_POST_DETAILS]: undefined;
   [MAIN_ROUTES.FOLLOW_LIST]: { userId: string; username: string; type: FollowListType };
+  [MAIN_ROUTES.POST_DETAIL]: { postId: string; openComments?: boolean };
 };
 
 export type RootStackParamList = {

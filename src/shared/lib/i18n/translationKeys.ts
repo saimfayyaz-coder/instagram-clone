@@ -207,6 +207,8 @@ export enum TRANSLATION_KEYS {
   POST_DELETED = 'post.deleted',
   POST_DELETE_FAILED_TITLE = 'post.deleteFailedTitle',
   POST_LOAD_FAILED = 'post.loadFailed',
+  POST_DETAIL_TITLE = 'post.detailTitle',
+  POST_DETAIL_LOAD_FAILED = 'post.detailLoadFailed',
 
   // Comments
   COMMENTS_TITLE = 'comments.title',

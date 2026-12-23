@@ -1,7 +1,7 @@
 import { baseApi } from '@/shared/api';
 import { ApiSuccessResponse } from '@/shared/types';
 import { API_ENDPOINTS, HTTP_METHODS } from '@/shared/constants';
-import { ApiPost, PostsPage } from '../model/types';
+import { ApiPost, Post, PostsPage } from '../model/types';
 import { FEED_CONFIG, USER_POSTS_CONFIG } from '../model/constants';
 import { FEED_TAG, userPostsTag } from '../model/tags';
 import { mapApiPost } from '../lib/mapApiPost';
@@ -66,6 +66,18 @@ export const postApi = baseApi.injectEndpoints({
       providesTags: [FEED_TAG],
     }),
 
+    getPost: builder.query<Post, string>({
+      query: postId => ({
+        url: API_ENDPOINTS.POSTS.BY_ID(postId),
+        method: HTTP_METHODS.GET,
+      }),
+      transformResponse: (response: ApiSuccessResponse<{ post: ApiPost }>) =>
+        mapApiPost(response.data.post),
+      extraOptions: {
+        skipGlobalErrorToast: true,
+      },
+    }),
+
     deletePost: builder.mutation<ApiSuccessResponse<{ postId: string }>, DeletePostArgs>({
       query: ({ postId }) => ({
         url: API_ENDPOINTS.POSTS.BY_ID(postId),
@@ -95,5 +107,9 @@ export const postApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetUserPostsInfiniteQuery, useGetFeedInfiniteQuery, useDeletePostMutation } =
-  postApi;
+export const {
+  useGetUserPostsInfiniteQuery,
+  useGetFeedInfiniteQuery,
+  useGetPostQuery,
+  useDeletePostMutation,
+} = postApi;
