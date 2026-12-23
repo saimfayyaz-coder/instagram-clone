@@ -4,3 +4,4 @@ export * from './chat';
 export * from './profile';
 export * from './settings';
 export * from './follow-list';
+export * from './notifications';

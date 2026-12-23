@@ -310,6 +310,17 @@
     "channelLikes": "Me gusta",
     "channelComments": "Comentarios",
     "channelFollows": "Nuevos seguidores",
-    "channelGeneral": "Otras"
+    "channelGeneral": "Otras",
+    "title": "Notificaciones",
+    "sectionToday": "Hoy",
+    "sectionThisWeek": "Esta semana",
+    "sectionThisMonth": "Este mes",
+    "sectionEarlier": "Anteriores",
+    "liked": "indicó que le gusta tu publicación.",
+    "commented": "comentó: {{text}}",
+    "followed": "comenzó a seguirte.",
+    "emptyTitle": "Actividad en tus publicaciones",
+    "emptySubtitle": "Cuando alguien indique que le gusta o comente tus publicaciones, o te siga, lo verás aquí.",
+    "loadFailed": "No se pudieron cargar las notificaciones"
   }
 }

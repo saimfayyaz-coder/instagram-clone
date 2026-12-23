@@ -216,6 +216,19 @@ export enum TRANSLATION_KEYS {
   NOTIFICATIONS_CHANNEL_FOLLOWS = 'notifications.channelFollows',
   NOTIFICATIONS_CHANNEL_GENERAL = 'notifications.channelGeneral',
 
+  // Notifications screen
+  NOTIFICATIONS_TITLE = 'notifications.title',
+  NOTIFICATIONS_SECTION_TODAY = 'notifications.sectionToday',
+  NOTIFICATIONS_SECTION_THIS_WEEK = 'notifications.sectionThisWeek',
+  NOTIFICATIONS_SECTION_THIS_MONTH = 'notifications.sectionThisMonth',
+  NOTIFICATIONS_SECTION_EARLIER = 'notifications.sectionEarlier',
+  NOTIFICATIONS_LIKED = 'notifications.liked',
+  NOTIFICATIONS_COMMENTED = 'notifications.commented',
+  NOTIFICATIONS_FOLLOWED = 'notifications.followed',
+  NOTIFICATIONS_EMPTY_TITLE = 'notifications.emptyTitle',
+  NOTIFICATIONS_EMPTY_SUBTITLE = 'notifications.emptySubtitle',
+  NOTIFICATIONS_LOAD_FAILED = 'notifications.loadFailed',
+
   // Comments
   COMMENTS_TITLE = 'comments.title',
   COMMENTS_PLACEHOLDER = 'comments.placeholder',

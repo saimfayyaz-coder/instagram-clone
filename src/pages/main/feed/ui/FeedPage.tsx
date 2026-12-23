@@ -9,14 +9,16 @@ import { FeedWidget } from '@/widgets/feed';
 import { PostUploadBanner } from '@/features/create-post';
 import { CommentsSheet, useCommentsSheet } from '@/widgets/comments-sheet';
 import { CommentAuthor } from '@/entities/comment';
+import { useUnreadNotificationCount } from '@/entities/notification';
 
 export const FeedPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
   const { openComments, commentsSheetProps } = useCommentsSheet();
+  const unreadCount = useUnreadNotificationCount();
 
   const handleNotifications = useCallback(() => {
-    // Notifications action
-  }, []);
+    navigation.navigate(MAIN_ROUTES.NOTIFICATIONS);
+  }, [navigation]);
 
   const handlePressAuthor = useCallback(
     (post: Post) => {
@@ -48,8 +50,8 @@ export const FeedPage: React.FC = () => {
   );
 
   const rightActions = useMemo(
-    () => [headerActions.notifications(handleNotifications)],
-    [handleNotifications],
+    () => [headerActions.notifications(handleNotifications, { badgeDot: unreadCount > 0 })],
+    [handleNotifications, unreadCount],
   );
 
   const header = useMemo(

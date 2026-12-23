@@ -11,6 +11,7 @@ import { CropPhotoPage } from '@/pages/main/media';
 import { PostDetailPage, UserPostsFeedPage } from '@/pages/main/posts';
 import { CreatePostSelectPage, CreatePostDetailsPage } from '@/pages/main/create-post';
 import { FollowListPage } from '@/pages/main/follow-list';
+import { NotificationsPage } from '@/pages/main/notifications';
 import { usePushNavigation, usePushNotifications } from '@/features/push-notifications';
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
@@ -36,6 +37,7 @@ export const MainNavigator: React.FC = () => {
       />
       <Stack.Screen name={MAIN_ROUTES.USER_PROFILE} component={UserProfilePage} />
       <Stack.Screen name={MAIN_ROUTES.FOLLOW_LIST} component={FollowListPage} />
+      <Stack.Screen name={MAIN_ROUTES.NOTIFICATIONS} component={NotificationsPage} />
       <Stack.Screen
         name={MAIN_ROUTES.PROFILE_PHOTO_PICKER}
         component={ProfilePhotoPickerPage}

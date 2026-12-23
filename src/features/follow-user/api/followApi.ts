@@ -3,6 +3,7 @@ import { ApiSuccessResponse } from '@/shared/types';
 import { API_ENDPOINTS, FOLLOW_LIST_TYPES, HTTP_METHODS } from '@/shared/constants';
 import { followListTag, userApi } from '@/entities/user';
 import { FEED_TAG } from '@/entities/post';
+import { notificationApi } from '@/entities/notification';
 import { FollowState, SetFollowArgs } from '../model/types';
 
 export const followApi = baseApi.injectEndpoints({
@@ -58,6 +59,20 @@ export const followApi = baseApi.injectEndpoints({
             ),
           );
 
+        const notificationPatches = notificationApi.util
+          .selectCachedArgsForQuery(state, 'getNotifications')
+          .map(args =>
+            dispatch(
+              notificationApi.util.updateQueryData('getNotifications', args, draft => {
+                draft.pages.forEach(page =>
+                  page.notifications.forEach(notification => {
+                    if (notification.sender.id === userId) notification.sender.isFollowing = follow;
+                  }),
+                );
+              }),
+            ),
+          );
+
         try {
           const { data } = await queryFulfilled;
           // The server's count also includes other people's follows since the profile loaded
@@ -69,7 +84,9 @@ export const followApi = baseApi.injectEndpoints({
             ),
           );
         } catch {
-          [...profilePatches, ...listPatches, ...searchPatches].forEach(patch => patch.undo());
+          [...profilePatches, ...listPatches, ...searchPatches, ...notificationPatches].forEach(patch =>
+            patch.undo(),
+          );
         }
       },
       invalidatesTags: (_result, error, { userId, viewerId }) =>

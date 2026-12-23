@@ -79,6 +79,11 @@ export const TEST_IDS = {
     USER_POSTS_LIST: 'user-posts-list',
     DETAIL: 'post-detail',
   },
+  NOTIFICATIONS: {
+    LIST: 'notifications-list',
+    ROW: 'notification-row',
+    FOLLOW_BUTTON: 'notification-follow-button',
+  },
   CROP_PHOTO: {
     DONE: 'crop-photo-done',
     VIEWPORT: 'crop-photo-viewport',

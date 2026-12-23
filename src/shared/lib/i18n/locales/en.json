@@ -310,6 +310,17 @@
     "channelLikes": "Likes",
     "channelComments": "Comments",
     "channelFollows": "New followers",
-    "channelGeneral": "Other"
+    "channelGeneral": "Other",
+    "title": "Notifications",
+    "sectionToday": "Today",
+    "sectionThisWeek": "This week",
+    "sectionThisMonth": "This month",
+    "sectionEarlier": "Earlier",
+    "liked": "liked your post.",
+    "commented": "commented: {{text}}",
+    "followed": "started following you.",
+    "emptyTitle": "Activity on your posts",
+    "emptySubtitle": "When someone likes or comments on your posts or follows you, you'll see it here.",
+    "loadFailed": "Couldn't load notifications"
   }
 }
