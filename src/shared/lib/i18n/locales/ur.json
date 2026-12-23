@@ -310,6 +310,17 @@
     "channelLikes": "پسندیدگیاں",
     "channelComments": "تبصرے",
     "channelFollows": "نئے فالوورز",
-    "channelGeneral": "دیگر"
+    "channelGeneral": "دیگر",
+    "title": "اطلاعات",
+    "sectionToday": "آج",
+    "sectionThisWeek": "اس ہفتے",
+    "sectionThisMonth": "اس مہینے",
+    "sectionEarlier": "پہلے",
+    "liked": "نے آپ کی پوسٹ پسند کی۔",
+    "commented": "نے تبصرہ کیا: {{text}}",
+    "followed": "نے آپ کو فالو کرنا شروع کیا۔",
+    "emptyTitle": "آپ کی پوسٹس پر سرگرمی",
+    "emptySubtitle": "جب کوئی آپ کی پوسٹس پسند کرے، ان پر تبصرہ کرے یا آپ کو فالو کرے تو وہ یہاں نظر آئے گا۔",
+    "loadFailed": "اطلاعات لوڈ نہیں ہو سکیں"
   }
 }

@@ -310,6 +310,17 @@
     "channelLikes": "J'aime",
     "channelComments": "Commentaires",
     "channelFollows": "Nouveaux abonnés",
-    "channelGeneral": "Autres"
+    "channelGeneral": "Autres",
+    "title": "Notifications",
+    "sectionToday": "Aujourd'hui",
+    "sectionThisWeek": "Cette semaine",
+    "sectionThisMonth": "Ce mois-ci",
+    "sectionEarlier": "Plus tôt",
+    "liked": "a aimé votre publication.",
+    "commented": "a commenté : {{text}}",
+    "followed": "a commencé à vous suivre.",
+    "emptyTitle": "Activité sur vos publications",
+    "emptySubtitle": "Quand quelqu'un aime ou commente vos publications, ou vous suit, vous le verrez ici.",
+    "loadFailed": "Impossible de charger les notifications"
   }
 }
