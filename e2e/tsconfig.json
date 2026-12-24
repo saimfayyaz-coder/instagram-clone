@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["../mobilewright.config.ts", "./**/*.ts"],
+  "exclude": ["../**/node_modules", "../**/Pods"]
+}

@@ -88,6 +88,11 @@ yarn-error.log
 # Local notes: PR descriptions, change logs (not committed)
 /.local/
 
+# Mobilewright E2E artifacts & local credentials
+/e2e/.env.e2e
+/test-results/
+/mobilewright-report/
+
 # hot-updater
 .env.hotupdater
 .hot-updater/output
