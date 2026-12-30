@@ -10,6 +10,13 @@ module.exports = {
       },
     },
     {
+      // Mobilewright fixtures pass a `use()` callback that triggers React's hook rule
+      files: ['e2e/**/*.ts'],
+      rules: {
+        'react-hooks/rules-of-hooks': 'off',
+      },
+    },
+    {
       // App code uses the UI kit; only shared/ui may wrap React Native primitives
       files: ['src/**/*.ts', 'src/**/*.tsx'],
       excludedFiles: ['src/shared/ui/**', 'src/shared/lib/push/**'],

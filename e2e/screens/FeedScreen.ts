@@ -1,26 +1,36 @@
-import { by, element, waitFor } from 'detox';
-import { TEST_IDS } from '@/shared/constants/testIds';
+import { expect, type Screen } from 'mobilewright';
+import { TEST_IDS } from '../../src/shared/constants/testIds';
+import { TEST_DATA } from '../support/testData';
 
-export const FeedScreen = {
-  list: () => element(by.id(TEST_IDS.FEED.LIST)),
-  firstPost: () => element(by.id(TEST_IDS.FEED.POST)).atIndex(0),
-  firstLikeButton: () => element(by.id(TEST_IDS.FEED.LIKE_BUTTON)).atIndex(0),
+/** Page Object for the Home Feed screen. */
+export class FeedScreen {
+  constructor(private readonly screen: Screen) {}
 
-  async waitUntilLoaded() {
-    // The feed loads from the API; the test user is created with one post
-    await waitFor(this.firstLikeButton()).toBeVisible().withTimeout(15000);
-  },
+  readonly list = () => this.screen.getByTestId(TEST_IDS.FEED.LIST);
+  readonly firstPost = () => this.screen.getByTestId(TEST_IDS.FEED.POST).first();
+  readonly firstLikeButton = () => this.screen.getByTestId(TEST_IDS.FEED.LIKE_BUTTON).first();
+  readonly notificationsButton = () => this.screen.getByTestId(TEST_IDS.HEADER.NOTIFICATIONS);
 
-  // The like button's accessibility label is TEST_DATA.LIKE_LABELS.LIKE or .UNLIKE, depending on state
-  async firstLikeLabel(): Promise<string> {
-    const attributes = await this.firstLikeButton().getAttributes();
-    if ('elements' in attributes) {
-      throw new Error('Expected a single like button');
-    }
-    return attributes.label ?? '';
-  },
+  async waitUntilLoaded(): Promise<void> {
+    await expect(this.list()).toBeVisible({
+      timeout: TEST_DATA.TIMEOUTS.API_ACTION,
+    });
+  }
 
-  async toggleFirstLike() {
+  async waitUntilFirstPostLoaded(): Promise<void> {
+    await expect(this.firstLikeButton()).toBeVisible({
+      timeout: TEST_DATA.TIMEOUTS.API_ACTION,
+    });
+  }
+
+  async toggleFirstLike(): Promise<void> {
     await this.firstLikeButton().tap();
-  },
-};
+  }
+
+  async openNotifications(): Promise<void> {
+    await this.notificationsButton().tap();
+    await expect(this.screen.getByTestId(TEST_IDS.NOTIFICATIONS.LIST)).toBeVisible({
+      timeout: TEST_DATA.TIMEOUTS.API_ACTION,
+    });
+  }
+}

@@ -1,36 +1,52 @@
-import { by, element, expect, waitFor } from 'detox';
-import { TEST_IDS, TEST_ID_ERROR_SUFFIX } from '@/shared/constants/testIds';
+import { expect, type Screen } from 'mobilewright';
+import { TEST_IDS, TEST_ID_ERROR_SUFFIX } from '../../src/shared/constants/testIds';
+import { TEST_DATA } from '../support/testData';
 
 const ids = TEST_IDS.LOGIN;
 
-export const LoginScreen = {
-  identifierInput: () => element(by.id(ids.IDENTIFIER_INPUT)),
-  passwordInput: () => element(by.id(ids.PASSWORD_INPUT)),
-  submitButton: () => element(by.id(ids.SUBMIT_BUTTON)),
-  forgotPasswordButton: () => element(by.id(ids.FORGOT_PASSWORD_BUTTON)),
-  signUpButton: () => element(by.id(ids.SIGN_UP_BUTTON)),
-  identifierError: () => element(by.id(`${ids.IDENTIFIER_INPUT}${TEST_ID_ERROR_SUFFIX}`)),
-  passwordError: () => element(by.id(`${ids.PASSWORD_INPUT}${TEST_ID_ERROR_SUFFIX}`)),
+/** Page Object for the Login screen. */
+export class LoginScreen {
+  constructor(private readonly screen: Screen) {}
 
-  async waitUntilVisible() {
-    // First launch includes the splash screen and loading JS
-    await waitFor(this.identifierInput()).toBeVisible().withTimeout(30000);
-  },
+  readonly identifierInput = () => this.screen.getByTestId(ids.IDENTIFIER_INPUT);
+  readonly passwordInput = () => this.screen.getByTestId(ids.PASSWORD_INPUT);
+  readonly submitButton = () => this.screen.getByTestId(ids.SUBMIT_BUTTON);
+  readonly forgotPasswordButton = () => this.screen.getByTestId(ids.FORGOT_PASSWORD_BUTTON);
+  readonly identifierError = () =>
+    this.screen.getByTestId(`${ids.IDENTIFIER_INPUT}${TEST_ID_ERROR_SUFFIX}`);
+  readonly passwordError = () =>
+    this.screen.getByTestId(`${ids.PASSWORD_INPUT}${TEST_ID_ERROR_SUFFIX}`);
 
-  async expectVisible() {
+  async waitUntilVisible(): Promise<void> {
+    await expect(this.identifierInput()).toBeVisible({
+      timeout: TEST_DATA.TIMEOUTS.APP_LAUNCH,
+    });
+  }
+
+  async expectVisible(): Promise<void> {
     await expect(this.identifierInput()).toBeVisible();
     await expect(this.submitButton()).toBeVisible();
-  },
+  }
 
-  async login(username: string, password: string) {
-    await this.identifierInput().replaceText(username);
-    await this.passwordInput().replaceText(password);
+  async login(username: string, password: string): Promise<void> {
+    await this.identifierInput().fill(username);
+    await this.passwordInput().fill(password, { mask: true });
     await this.submitButton().tap();
-  },
+  }
 
-  async submitEmpty() {
-    await this.identifierInput().clearText();
-    await this.passwordInput().clearText();
+  async submitEmpty(): Promise<void> {
+    if (await this.identifierInput().getValue()) {
+      await this.identifierInput().clear();
+    }
+    if (await this.passwordInput().getValue()) {
+      await this.passwordInput().clear();
+    }
+    await this.screen.keyboard.hide();
     await this.submitButton().tap();
-  },
-};
+  }
+
+  async openForgotPassword(): Promise<void> {
+    await this.screen.keyboard.hide();
+    await this.forgotPasswordButton().tap();
+  }
+}
