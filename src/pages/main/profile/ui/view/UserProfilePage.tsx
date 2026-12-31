@@ -7,6 +7,8 @@ import { EmptyState, Header, headerActions, Loader, Screen } from '@/shared/ui';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectCurrentUser, useGetPublicProfileQuery } from '@/entities/user';
 import { useFollowToggle } from '@/features/follow-user';
+import { useStartConversation } from '@/features/start-conversation';
+import { Conversation } from '@/entities/conversation';
 import { ProfileMainWidget } from '@/widgets/profile';
 import { Post } from '@/entities/post';
 import {
@@ -99,9 +101,20 @@ export const UserProfilePage: React.FC = () => {
     [navigation, user?.id],
   );
 
+  const openChat = useCallback(
+    (conversation: Conversation) =>
+      navigation.navigate(MAIN_ROUTES.CHAT_CONVERSATION, {
+        conversationId: conversation.id,
+        userId: conversation.user.id,
+        username: conversation.user.username,
+      }),
+    [navigation],
+  );
+  const { start: startConversation } = useStartConversation(openChat);
+
   const handleMessage = useCallback(() => {
-    navigation.navigate(MAIN_ROUTES.CHAT_CONVERSATION, { username: params.username });
-  }, [navigation, params.username]);
+    if (profile) startConversation(profile.id);
+  }, [profile, startConversation]);
 
   const rightActions = useMemo(
     () =>

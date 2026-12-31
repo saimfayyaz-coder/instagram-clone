@@ -14,6 +14,7 @@ import { FeedPage } from '@/pages/main/feed';
 import { SearchPage } from '@/pages/main/search';
 import { ChatPage } from '@/pages/main/chat';
 import { ProfilePage } from '@/pages/main/profile';
+import { useUnreadConversationCount } from '@/entities/conversation';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -49,6 +50,7 @@ const TabBarButton =(props: React.ComponentProps<typeof PlatformPressable>) => (
 export const MainTabNavigator: React.FC = () => {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const unreadChats = useUnreadConversationCount();
 
   return (
     <Tab.Navigator
@@ -62,6 +64,8 @@ export const MainTabNavigator: React.FC = () => {
           tabBarInactiveTintColor: theme.colors.textPrimary,
           tabBarButton: TabBarButton,
           tabBarButtonTestID: TAB_TEST_IDS[route.name as keyof MainTabParamList],
+          tabBarBadge: route.name === TAB_ROUTES.CHAT && unreadChats > 0 ? unreadChats : undefined,
+          tabBarBadgeStyle: { backgroundColor: theme.colors.like, color: theme.colors.onPrimary },
           tabBarIcon: ({ focused, color }) => (
             <Icon
               type="Ionicons"
