@@ -4,5 +4,6 @@ export * from './model/tags';
 export * from './api/messageApi';
 export * from './lib/upsertMessage';
 export * from './lib/groupMessages';
+export * from './lib/summarizeReactions';
 export * from './ui/MessageBubble';
 export * from './ui/MessageTimeLabel';

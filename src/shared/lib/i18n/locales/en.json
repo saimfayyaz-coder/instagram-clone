@@ -209,7 +209,8 @@
     "CONVERSATION_NOT_FOUND": "This chat is no longer available.",
     "MESSAGE_NOT_FOUND": "This message is no longer available.",
     "MESSAGE_REQUIRED": "Write a message first.",
-    "MESSAGE_TOO_LONG": "Message is too long."
+    "MESSAGE_TOO_LONG": "Message is too long.",
+    "INVALID_REACTION": "This reaction isn't supported."
   },
   "mediaPicker": {
     "profileTitle": "New profile picture",
@@ -344,6 +345,8 @@
     "activeAgo": "Active {{time}} ago",
     "you": "You: {{text}}",
     "previewWithTime": "{{text}} · {{time}}",
-    "viewProfile": "View profile"
+    "viewProfile": "View profile",
+    "reactions": "Reactions",
+    "react": "React to message"
   }
 }

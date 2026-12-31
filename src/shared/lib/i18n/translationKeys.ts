@@ -246,6 +246,8 @@ export enum TRANSLATION_KEYS {
   CHAT_YOU = 'chat.you',
   CHAT_PREVIEW_WITH_TIME = 'chat.previewWithTime',
   CHAT_VIEW_PROFILE = 'chat.viewProfile',
+  CHAT_REACTIONS = 'chat.reactions',
+  CHAT_REACT = 'chat.react',
 
   // Comments
   COMMENTS_TITLE = 'comments.title',
@@ -339,6 +341,7 @@ export enum TRANSLATION_KEYS {
   ERROR_MESSAGE_NOT_FOUND = 'errors.MESSAGE_NOT_FOUND',
   ERROR_MESSAGE_REQUIRED = 'errors.MESSAGE_REQUIRED',
   ERROR_MESSAGE_TOO_LONG = 'errors.MESSAGE_TOO_LONG',
+  ERROR_INVALID_REACTION = 'errors.INVALID_REACTION',
   ERROR_NETWORK = 'errors.NETWORK_ERROR',
   ERROR_TIMEOUT = 'errors.TIMEOUT_ERROR',
   ERROR_UNKNOWN = 'errors.UNKNOWN',

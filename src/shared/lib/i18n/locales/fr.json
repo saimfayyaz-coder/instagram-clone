@@ -209,7 +209,8 @@
     "CONVERSATION_NOT_FOUND": "Cette discussion n'est plus disponible.",
     "MESSAGE_NOT_FOUND": "Ce message n'est plus disponible.",
     "MESSAGE_REQUIRED": "Écrivez d'abord un message.",
-    "MESSAGE_TOO_LONG": "Le message est trop long."
+    "MESSAGE_TOO_LONG": "Le message est trop long.",
+    "INVALID_REACTION": "Cette réaction n'est pas prise en charge."
   },
   "mediaPicker": {
     "profileTitle": "Nouvelle photo de profil",
@@ -344,6 +345,8 @@
     "activeAgo": "En ligne il y a {{time}}",
     "you": "Vous : {{text}}",
     "previewWithTime": "{{text}} · {{time}}",
-    "viewProfile": "Voir le profil"
+    "viewProfile": "Voir le profil",
+    "reactions": "Réactions",
+    "react": "Réagir au message"
   }
 }

@@ -87,6 +87,7 @@ export const TEST_IDS = {
     MESSAGE: 'chat-message',
     INPUT: 'chat-input',
     SEND: 'chat-send',
+    REACTION: 'chat-reaction',
     PROFILE_MESSAGE: 'profile-message-button',
   },
   NOTIFICATIONS: {
