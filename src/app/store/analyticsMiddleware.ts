@@ -19,6 +19,7 @@ const ENDPOINT_EVENTS: Record<string, (args: any) => AnalyticsEvent> = {
     follow ? ANALYTICS_EVENTS.USER_FOLLOWED : ANALYTICS_EVENTS.USER_UNFOLLOWED,
   updateProfile: () => ANALYTICS_EVENTS.PROFILE_UPDATED,
   uploadAvatar: () => ANALYTICS_EVENTS.AVATAR_UPDATED,
+  sendMessage: () => ANALYTICS_EVENTS.MESSAGE_SENT,
 };
 
 // Product events come from here, so features never call analytics themselves
