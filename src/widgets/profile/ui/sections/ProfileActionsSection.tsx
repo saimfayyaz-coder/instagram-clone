@@ -66,6 +66,7 @@ export const ProfileActionsSection: React.FC<ProfileActionsSectionProps> = ({
           size="sm"
           onPress={onMessage}
           style={styles.actionBtn}
+          testID={TEST_IDS.CHAT.PROFILE_MESSAGE}
         />
       </Row>
     </Section>

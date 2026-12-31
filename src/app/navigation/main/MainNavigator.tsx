@@ -5,7 +5,7 @@ import { MAIN_ROUTES } from '@/shared/constants';
 
 import { MainTabNavigator } from './MainTabNavigator';
 import { SettingsPage } from '@/pages/main/settings';
-import { ChatConversationPage } from '@/pages/main/chat';
+import { ChatConversationPage, NewMessagePage } from '@/pages/main/chat';
 import { EditProfilePage, UserProfilePage, ProfilePhotoPickerPage } from '@/pages/main/profile';
 import { CropPhotoPage } from '@/pages/main/media';
 import { PostDetailPage, UserPostsFeedPage } from '@/pages/main/posts';
@@ -30,6 +30,7 @@ export const MainNavigator: React.FC = () => {
       <Stack.Screen name={MAIN_ROUTES.TABS} component={MainTabNavigator} />
       <Stack.Screen name={MAIN_ROUTES.SETTINGS} component={SettingsPage} />
       <Stack.Screen name={MAIN_ROUTES.CHAT_CONVERSATION} component={ChatConversationPage} />
+      <Stack.Screen name={MAIN_ROUTES.NEW_MESSAGE} component={NewMessagePage} />
       <Stack.Screen
         name={MAIN_ROUTES.EDIT_PROFILE}
         component={EditProfilePage}

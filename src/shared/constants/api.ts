@@ -29,6 +29,8 @@ export const API_ERROR_CODES = {
   RATE_LIMITED: 'RATE_LIMITED',
   FORBIDDEN: 'FORBIDDEN',
   MEDIA_NOT_FOUND: 'MEDIA_NOT_FOUND',
+  CANNOT_MESSAGE_SELF: 'CANNOT_MESSAGE_SELF',
+  CONVERSATION_NOT_FOUND: 'CONVERSATION_NOT_FOUND',
   UNKNOWN: 'UNKNOWN',
 } as const;
 
@@ -105,6 +107,12 @@ export const API_ENDPOINTS = {
     LIST: '/notifications',
     UNREAD_COUNT: '/notifications/unread-count',
     READ_ALL: '/notifications/read-all',
+  },
+  CONVERSATIONS: {
+    LIST: '/conversations',
+    UNREAD_COUNT: '/conversations/unread-count',
+    BY_ID: (conversationId: string) => `/conversations/${conversationId}`,
+    READ: (conversationId: string) => `/conversations/${conversationId}/read`,
   },
 } as const;
 

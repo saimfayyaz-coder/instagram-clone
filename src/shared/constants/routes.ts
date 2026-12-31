@@ -27,6 +27,7 @@ export type TabRoute = (typeof TAB_ROUTES)[keyof typeof TAB_ROUTES];
 export const MAIN_ROUTES = {
   TABS: 'MainTabs',
   CHAT_CONVERSATION: 'ChatConversation',
+  NEW_MESSAGE: 'NewMessage',
   SETTINGS: 'Settings',
   EDIT_PROFILE: 'EditProfile',
   EDIT_PROFILE_NAME: 'EditProfileName',

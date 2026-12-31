@@ -32,7 +32,8 @@ export type MainTabParamList = {
 
 export type MainStackParamList = {
   [MAIN_ROUTES.TABS]: NavigatorScreenParams<MainTabParamList>;
-  [MAIN_ROUTES.CHAT_CONVERSATION]?: { conversationId?: string; username?: string };
+  [MAIN_ROUTES.CHAT_CONVERSATION]: { conversationId: string; userId: string; username: string };
+  [MAIN_ROUTES.NEW_MESSAGE]: undefined;
   [MAIN_ROUTES.SETTINGS]: undefined;
   [MAIN_ROUTES.EDIT_PROFILE]?: undefined;
   [MAIN_ROUTES.EDIT_PROFILE_NAME]?: undefined;

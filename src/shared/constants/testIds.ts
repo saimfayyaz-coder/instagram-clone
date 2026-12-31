@@ -79,6 +79,12 @@ export const TEST_IDS = {
     USER_POSTS_LIST: 'user-posts-list',
     DETAIL: 'post-detail',
   },
+  CHAT: {
+    INBOX: 'chat-inbox',
+    INBOX_ROW: 'chat-inbox-row',
+    NEW_MESSAGE: 'chat-new-message',
+    PROFILE_MESSAGE: 'profile-message-button',
+  },
   NOTIFICATIONS: {
     LIST: 'notifications-list',
     ROW: 'notification-row',

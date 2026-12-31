@@ -21,6 +21,8 @@ export interface UserListWidgetProps {
   emptySubtitle?: string;
   errorTitle: string;
   retryLabel?: string;
+  // Off for picking someone to message
+  showFollowButton?: boolean;
 }
 
 // People with a Follow button on each row; used by followers, following and search
@@ -38,6 +40,7 @@ export const UserListWidget: React.FC<UserListWidgetProps> = ({
   emptySubtitle,
   errorTitle,
   retryLabel,
+  showFollowButton = true,
 }) => {
   const { theme } = useTheme();
   const { toggleFollow, currentUserId } = useFollowToggle();
@@ -59,7 +62,7 @@ export const UserListWidget: React.FC<UserListWidgetProps> = ({
         onPress={onPressUser}
         testID={TEST_IDS.USER_LIST.ROW}
         right={
-          item.id === currentUserId ? undefined : (
+          !showFollowButton || item.id === currentUserId ? undefined : (
             <FollowButton
               isFollowing={item.isFollowing}
               onPress={() => toggleFollow(item)}
@@ -70,7 +73,7 @@ export const UserListWidget: React.FC<UserListWidgetProps> = ({
         }
       />
     ),
-    [currentUserId, onPressUser, toggleFollow],
+    [currentUserId, onPressUser, showFollowButton, toggleFollow],
   );
 
   const renderEmpty = () => {
