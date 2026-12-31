@@ -206,7 +206,10 @@
     "COMMENT_TOO_LONG": "تبصرہ بہت طویل ہے۔",
     "COMMENTS_DISABLED": "اس پوسٹ پر تبصرے بند ہیں۔",
     "CANNOT_MESSAGE_SELF": "آپ خود کو پیغام نہیں بھیج سکتے۔",
-    "CONVERSATION_NOT_FOUND": "یہ چیٹ اب دستیاب نہیں ہے۔"
+    "CONVERSATION_NOT_FOUND": "یہ چیٹ اب دستیاب نہیں ہے۔",
+    "MESSAGE_NOT_FOUND": "یہ پیغام اب دستیاب نہیں ہے۔",
+    "MESSAGE_REQUIRED": "پہلے پیغام لکھیں۔",
+    "MESSAGE_TOO_LONG": "پیغام بہت لمبا ہے۔"
   },
   "mediaPicker": {
     "profileTitle": "نئی پروفائل تصویر",
@@ -332,9 +335,15 @@
     "emptySubtitle": "کسی دوست کو نجی پیغامات بھیجیں۔",
     "sendMessage": "پیغام بھیجیں",
     "inboxLoadFailed": "آپ کی چیٹس لوڈ نہیں ہو سکیں",
+    "loadFailed": "پیغامات لوڈ نہیں ہو سکے",
+    "placeholder": "پیغام...",
+    "send": "بھیجیں",
+    "seen": "دیکھ لیا",
+    "notDelivered": "نہیں پہنچا۔ دوبارہ کوشش کے لیے ٹیپ کریں۔",
     "activeNow": "ابھی فعال",
     "activeAgo": "{{time}} پہلے فعال",
     "you": "آپ: {{text}}",
-    "previewWithTime": "{{text}} · {{time}}"
+    "previewWithTime": "{{text}} · {{time}}",
+    "viewProfile": "پروفائل دیکھیں"
   }
 }

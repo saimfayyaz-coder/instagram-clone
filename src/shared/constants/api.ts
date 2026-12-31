@@ -31,6 +31,9 @@ export const API_ERROR_CODES = {
   MEDIA_NOT_FOUND: 'MEDIA_NOT_FOUND',
   CANNOT_MESSAGE_SELF: 'CANNOT_MESSAGE_SELF',
   CONVERSATION_NOT_FOUND: 'CONVERSATION_NOT_FOUND',
+  MESSAGE_NOT_FOUND: 'MESSAGE_NOT_FOUND',
+  MESSAGE_REQUIRED: 'MESSAGE_REQUIRED',
+  MESSAGE_TOO_LONG: 'MESSAGE_TOO_LONG',
   UNKNOWN: 'UNKNOWN',
 } as const;
 
@@ -112,6 +115,7 @@ export const API_ENDPOINTS = {
     LIST: '/conversations',
     UNREAD_COUNT: '/conversations/unread-count',
     BY_ID: (conversationId: string) => `/conversations/${conversationId}`,
+    MESSAGES: (conversationId: string) => `/conversations/${conversationId}/messages`,
     READ: (conversationId: string) => `/conversations/${conversationId}/read`,
   },
 } as const;

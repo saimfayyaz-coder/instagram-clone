@@ -83,6 +83,10 @@ export const TEST_IDS = {
     INBOX: 'chat-inbox',
     INBOX_ROW: 'chat-inbox-row',
     NEW_MESSAGE: 'chat-new-message',
+    THREAD: 'chat-thread',
+    MESSAGE: 'chat-message',
+    INPUT: 'chat-input',
+    SEND: 'chat-send',
     PROFILE_MESSAGE: 'profile-message-button',
   },
   NOTIFICATIONS: {

@@ -47,6 +47,8 @@ export const lightColors = {
   success: palette.greenSuccess,
   // "Active now" dot on avatars
   online: palette.greenOnline,
+  // The other person's chat bubble
+  bubbleIncoming: palette.gray200,
   // Text and icons drawn on actionPrimary (primary buttons)
   onPrimary: palette.white,
   divider: '#DBDBDB',
@@ -87,6 +89,7 @@ export const darkColors = {
   errorSurface: '#2D1215',
   success: palette.greenSuccess,
   online: palette.greenOnline,
+  bubbleIncoming: palette.gray800,
   onPrimary: palette.white,
   divider: '#262626',
   toastBg: palette.gray700,

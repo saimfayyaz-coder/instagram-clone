@@ -206,7 +206,10 @@
     "COMMENT_TOO_LONG": "Le commentaire est trop long.",
     "COMMENTS_DISABLED": "Les commentaires sont désactivés pour cette publication.",
     "CANNOT_MESSAGE_SELF": "Vous ne pouvez pas vous envoyer de message.",
-    "CONVERSATION_NOT_FOUND": "Cette discussion n'est plus disponible."
+    "CONVERSATION_NOT_FOUND": "Cette discussion n'est plus disponible.",
+    "MESSAGE_NOT_FOUND": "Ce message n'est plus disponible.",
+    "MESSAGE_REQUIRED": "Écrivez d'abord un message.",
+    "MESSAGE_TOO_LONG": "Le message est trop long."
   },
   "mediaPicker": {
     "profileTitle": "Nouvelle photo de profil",
@@ -332,9 +335,15 @@
     "emptySubtitle": "Envoyez des messages privés à un ami.",
     "sendMessage": "Envoyer un message",
     "inboxLoadFailed": "Impossible de charger vos discussions",
+    "loadFailed": "Impossible de charger les messages",
+    "placeholder": "Message...",
+    "send": "Envoyer",
+    "seen": "Vu",
+    "notDelivered": "Non distribué. Touchez pour réessayer.",
     "activeNow": "En ligne",
     "activeAgo": "En ligne il y a {{time}}",
     "you": "Vous : {{text}}",
-    "previewWithTime": "{{text}} · {{time}}"
+    "previewWithTime": "{{text}} · {{time}}",
+    "viewProfile": "Voir le profil"
   }
 }
