@@ -39,3 +39,10 @@ export type MessageListRow =
       message: Message;
       position: BubblePosition;
     };
+
+export interface ReactionSummary {
+  // Each emoji once, most used first
+  emojis: MessageReactionEmoji[];
+  count: number;
+  mine: MessageReactionEmoji | null;
+}

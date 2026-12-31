@@ -34,6 +34,7 @@ export const API_ERROR_CODES = {
   MESSAGE_NOT_FOUND: 'MESSAGE_NOT_FOUND',
   MESSAGE_REQUIRED: 'MESSAGE_REQUIRED',
   MESSAGE_TOO_LONG: 'MESSAGE_TOO_LONG',
+  INVALID_REACTION: 'INVALID_REACTION',
   UNKNOWN: 'UNKNOWN',
 } as const;
 
@@ -116,6 +117,8 @@ export const API_ENDPOINTS = {
     UNREAD_COUNT: '/conversations/unread-count',
     BY_ID: (conversationId: string) => `/conversations/${conversationId}`,
     MESSAGES: (conversationId: string) => `/conversations/${conversationId}/messages`,
+    REACTION: (conversationId: string, messageId: string) =>
+      `/conversations/${conversationId}/messages/${messageId}/reaction`,
     READ: (conversationId: string) => `/conversations/${conversationId}/read`,
   },
 } as const;

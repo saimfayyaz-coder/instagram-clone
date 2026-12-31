@@ -3,6 +3,9 @@ export const MESSAGE_REACTIONS = ['❤️', '😂', '😮', '😢', '😡', '�
 
 export type MessageReactionEmoji = (typeof MESSAGE_REACTIONS)[number];
 
+// Double-tapping a message reacts with this, like Instagram
+export const DOUBLE_TAP_REACTION: MessageReactionEmoji = '❤️';
+
 export const MESSAGE_TYPES = {
   TEXT: 'text',
 } as const;

@@ -209,7 +209,8 @@
     "CONVERSATION_NOT_FOUND": "یہ چیٹ اب دستیاب نہیں ہے۔",
     "MESSAGE_NOT_FOUND": "یہ پیغام اب دستیاب نہیں ہے۔",
     "MESSAGE_REQUIRED": "پہلے پیغام لکھیں۔",
-    "MESSAGE_TOO_LONG": "پیغام بہت لمبا ہے۔"
+    "MESSAGE_TOO_LONG": "پیغام بہت لمبا ہے۔",
+    "INVALID_REACTION": "یہ ردعمل دستیاب نہیں ہے۔"
   },
   "mediaPicker": {
     "profileTitle": "نئی پروفائل تصویر",
@@ -344,6 +345,8 @@
     "activeAgo": "{{time}} پہلے فعال",
     "you": "آپ: {{text}}",
     "previewWithTime": "{{text}} · {{time}}",
-    "viewProfile": "پروفائل دیکھیں"
+    "viewProfile": "پروفائل دیکھیں",
+    "reactions": "ردعمل",
+    "react": "پیغام پر ردعمل"
   }
 }

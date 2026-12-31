@@ -16,6 +16,7 @@ export const ANALYTICS_EVENTS = {
   PROFILE_UPDATED: 'profile_updated',
   AVATAR_UPDATED: 'avatar_updated',
   MESSAGE_SENT: 'message_sent',
+  MESSAGE_REACTED: 'message_reacted',
 } as const;
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
