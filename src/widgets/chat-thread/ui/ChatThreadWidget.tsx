@@ -20,6 +20,7 @@ import {
   useGetMessagesInfiniteQuery,
 } from '@/entities/message';
 import { selectCurrentUser } from '@/entities/user';
+import { useIsTyping } from '@/features/chat-realtime';
 import { ReactionPicker, useReactToMessage } from '@/features/react-to-message';
 import { MessageComposer, useSendMessage } from '@/features/send-message';
 import { EmptyState, List, ListRenderItemInfo, Loader, Text } from '@/shared/ui';
@@ -28,6 +29,7 @@ import { APP_ICONS, TEST_IDS } from '@/shared/constants';
 import { TRANSLATION_KEYS } from '@/shared/lib/i18n/translationKeys';
 import { commonStyles, layout, spacing } from '@/shared/theme';
 import { ChatProfileCard } from './ChatProfileCard';
+import { TypingBubble } from './TypingBubble';
 
 export interface ChatThreadWidgetProps {
   conversation: Conversation;
@@ -45,6 +47,7 @@ export const ChatThreadWidget: React.FC<ChatThreadWidgetProps> = ({ conversation
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const viewerId = useAppSelector(selectCurrentUser)?.id ?? '';
+  const isTyping = useIsTyping(conversation.id);
   const { text, setText, canSend, send, retry } = useSendMessage(conversation.id);
   const react = useReactToMessage(viewerId);
   const [picker, setPicker] = useState<OpenPicker | null>(null);
@@ -174,6 +177,7 @@ export const ChatThreadWidget: React.FC<ChatThreadWidgetProps> = ({ conversation
         onStartReached={loadOlder}
         onStartReachedThreshold={0.5}
         headerComponent={renderTop()}
+        footerComponent={isTyping ? <TypingBubble avatarUrl={conversation.user.avatarUrl} /> : null}
         emptyComponent={renderEmpty()}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
@@ -182,6 +186,7 @@ export const ChatThreadWidget: React.FC<ChatThreadWidgetProps> = ({ conversation
       />
       <Animated.View style={composerSpace}>
         <MessageComposer
+          conversationId={conversation.id}
           text={text}
           onChangeText={setText}
           canSend={canSend}

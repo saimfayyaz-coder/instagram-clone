@@ -13,12 +13,13 @@ import { Conversation } from '../model/types';
 export interface ConversationItemProps {
   conversation: Conversation;
   viewerId: string;
+  isTyping: boolean;
   onPress: (conversation: Conversation) => void;
 }
 
 // An inbox row: avatar, username and "last message · 2h", bold with a blue dot while unread
 export const ConversationItem: React.FC<ConversationItemProps> = memo(
-  ({ conversation, viewerId, onPress }) => {
+  ({ conversation, viewerId, isTyping, onPress }) => {
     const { t } = useTranslation();
     const { theme } = useTheme();
     const { user, lastMessage, isUnread } = conversation;
@@ -26,7 +27,9 @@ export const ConversationItem: React.FC<ConversationItemProps> = memo(
     const handlePress = useCallback(() => onPress(conversation), [conversation, onPress]);
 
     let preview = '';
-    if (lastMessage) {
+    if (isTyping) {
+      preview = t(TRANSLATION_KEYS.CHAT_TYPING);
+    } else if (lastMessage) {
       const text =
         lastMessage.senderId === viewerId
           ? t(TRANSLATION_KEYS.CHAT_YOU, { text: lastMessage.text })
