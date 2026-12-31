@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { EmptyState, Header, HeaderBackButton, Loader, Row, Screen, Text, Touchable } from '@/shared/ui';
 import { setOpenConversationId, useGetConversationQuery } from '@/entities/conversation';
 import { PresenceAvatar, formatActiveStatus, isActiveNow } from '@/entities/user';
+import { useIsTyping } from '@/features/chat-realtime';
 import { ChatThreadWidget } from '@/widgets/chat-thread';
 import { useTheme } from '@/shared/hooks';
 import { ACCESSIBILITY_ROLES, APP_ICONS, MAIN_ROUTES } from '@/shared/constants';
@@ -24,6 +25,7 @@ export const ChatConversationPage: React.FC = () => {
   const { data: conversation, isLoading, isError, refetch } = useGetConversationQuery(
     params.conversationId,
   );
+  const isTyping = useIsTyping(params.conversationId);
 
   useFocusEffect(
     useCallback(() => {
@@ -39,7 +41,9 @@ export const ChatConversationPage: React.FC = () => {
   );
 
   const user = conversation?.user;
-  const status = formatActiveStatus(t, user?.lastActiveAt ?? null);
+  const status = isTyping
+    ? t(TRANSLATION_KEYS.CHAT_TYPING)
+    : formatActiveStatus(t, user?.lastActiveAt ?? null);
 
   const header = (
     <Header

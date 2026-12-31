@@ -35,6 +35,7 @@
     "e2e:report": "mobilewright show-report"
   },
   "dependencies": {
+    "@ably/pubsub-device": "3.4.1",
     "@gorhom/bottom-sheet": "5.2.14",
     "@hookform/resolvers": "5.9.1",
     "@react-native-camera-roll/camera-roll": "7.10.2",

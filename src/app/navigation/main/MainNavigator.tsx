@@ -13,12 +13,15 @@ import { CreatePostSelectPage, CreatePostDetailsPage } from '@/pages/main/create
 import { FollowListPage } from '@/pages/main/follow-list';
 import { NotificationsPage } from '@/pages/main/notifications';
 import { usePushNavigation, usePushNotifications } from '@/features/push-notifications';
+import { useActivityHeartbeat, useChatRealtime } from '@/features/chat-realtime';
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
 
 export const MainNavigator: React.FC = () => {
   usePushNotifications();
   usePushNavigation();
+  useChatRealtime();
+  useActivityHeartbeat();
 
   return (
     <Stack.Navigator

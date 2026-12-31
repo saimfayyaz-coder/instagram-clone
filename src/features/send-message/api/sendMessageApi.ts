@@ -55,7 +55,17 @@ export const sendMessageApi = baseApi.injectEndpoints({
         }
       },
     }),
+
+    sendTyping: builder.mutation<void, string>({
+      query: conversationId => ({
+        url: API_ENDPOINTS.CONVERSATIONS.TYPING(conversationId),
+        method: HTTP_METHODS.POST,
+      }),
+      extraOptions: {
+        skipGlobalErrorToast: true,
+      },
+    }),
   }),
 });
 
-export const { useSendMessageMutation } = sendMessageApi;
+export const { useSendMessageMutation, useSendTypingMutation } = sendMessageApi;

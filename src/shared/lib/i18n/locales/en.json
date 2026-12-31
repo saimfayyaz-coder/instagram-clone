@@ -327,7 +327,8 @@
     "followed": "started following you.",
     "emptyTitle": "Activity on your posts",
     "emptySubtitle": "When someone likes or comments on your posts or follows you, you'll see it here.",
-    "loadFailed": "Couldn't load notifications"
+    "loadFailed": "Couldn't load notifications",
+    "channelMessages": "Messages"
   },
   "chat": {
     "title": "Messages",
@@ -341,6 +342,7 @@
     "send": "Send",
     "seen": "Seen",
     "notDelivered": "Not delivered. Tap to retry.",
+    "typing": "Typing...",
     "activeNow": "Active now",
     "activeAgo": "Active {{time}} ago",
     "you": "You: {{text}}",

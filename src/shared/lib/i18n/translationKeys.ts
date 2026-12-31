@@ -215,6 +215,7 @@ export enum TRANSLATION_KEYS {
   NOTIFICATIONS_CHANNEL_COMMENTS = 'notifications.channelComments',
   NOTIFICATIONS_CHANNEL_FOLLOWS = 'notifications.channelFollows',
   NOTIFICATIONS_CHANNEL_GENERAL = 'notifications.channelGeneral',
+  NOTIFICATIONS_CHANNEL_MESSAGES = 'notifications.channelMessages',
 
   // Notifications screen
   NOTIFICATIONS_TITLE = 'notifications.title',
@@ -241,6 +242,7 @@ export enum TRANSLATION_KEYS {
   CHAT_SEND = 'chat.send',
   CHAT_SEEN = 'chat.seen',
   CHAT_NOT_DELIVERED = 'chat.notDelivered',
+  CHAT_TYPING = 'chat.typing',
   CHAT_ACTIVE_NOW = 'chat.activeNow',
   CHAT_ACTIVE_AGO = 'chat.activeAgo',
   CHAT_YOU = 'chat.you',

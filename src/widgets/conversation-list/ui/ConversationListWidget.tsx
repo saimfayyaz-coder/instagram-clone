@@ -10,6 +10,7 @@ import {
   useConversations,
 } from '@/entities/conversation';
 import { selectCurrentUser } from '@/entities/user';
+import { useTypingChats } from '@/features/chat-realtime';
 import { EmptyState, List, ListRenderItemInfo } from '@/shared/ui';
 import { useTheme } from '@/shared/hooks';
 import { APP_ICONS, TEST_IDS } from '@/shared/constants';
@@ -29,6 +30,7 @@ export const ConversationListWidget: React.FC<ConversationListWidgetProps> = ({
   const { t } = useTranslation();
   const { theme } = useTheme();
   const viewerId = useAppSelector(selectCurrentUser)?.id ?? '';
+  const typingChats = useTypingChats();
   const { conversations, isLoading, isError, isLoadingMore, loadMore, refetch } = useConversations();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -46,10 +48,11 @@ export const ConversationListWidget: React.FC<ConversationListWidgetProps> = ({
       <ConversationItem
         conversation={item}
         viewerId={viewerId}
+        isTyping={Boolean(typingChats[item.id])}
         onPress={onPressConversation}
       />
     ),
-    [onPressConversation, viewerId],
+    [onPressConversation, typingChats, viewerId],
   );
 
   const renderEmpty = () => {
@@ -88,6 +91,7 @@ export const ConversationListWidget: React.FC<ConversationListWidgetProps> = ({
       data={conversations}
       keyExtractor={item => item.id}
       renderItem={renderConversation}
+      extraData={typingChats}
       emptyComponent={renderEmpty()}
       isLoadingMore={isLoadingMore}
       onEndReached={loadMore}
