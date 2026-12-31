@@ -15,5 +15,7 @@ export const borderRadius = {
   sm: moderateScale(5),
   md: moderateScale(8),
   lg: moderateScale(12),
+  // Chat bubbles; joined corners in a run of messages use sm
+  bubble: moderateScale(20),
   full: 9999,
 };

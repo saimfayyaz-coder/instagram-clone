@@ -206,7 +206,10 @@
     "COMMENT_TOO_LONG": "El comentario es demasiado largo.",
     "COMMENTS_DISABLED": "Los comentarios están desactivados en esta publicación.",
     "CANNOT_MESSAGE_SELF": "No puedes enviarte mensajes a ti mismo.",
-    "CONVERSATION_NOT_FOUND": "Este chat ya no está disponible."
+    "CONVERSATION_NOT_FOUND": "Este chat ya no está disponible.",
+    "MESSAGE_NOT_FOUND": "Este mensaje ya no está disponible.",
+    "MESSAGE_REQUIRED": "Escribe un mensaje primero.",
+    "MESSAGE_TOO_LONG": "El mensaje es demasiado largo."
   },
   "mediaPicker": {
     "profileTitle": "Nueva foto de perfil",
@@ -332,9 +335,15 @@
     "emptySubtitle": "Envía mensajes privados a un amigo.",
     "sendMessage": "Enviar mensaje",
     "inboxLoadFailed": "No se pudieron cargar tus chats",
+    "loadFailed": "No se pudieron cargar los mensajes",
+    "placeholder": "Mensaje...",
+    "send": "Enviar",
+    "seen": "Visto",
+    "notDelivered": "No entregado. Toca para reintentar.",
     "activeNow": "Activo ahora",
     "activeAgo": "Activo hace {{time}}",
     "you": "Tú: {{text}}",
-    "previewWithTime": "{{text}} · {{time}}"
+    "previewWithTime": "{{text}} · {{time}}",
+    "viewProfile": "Ver perfil"
   }
 }

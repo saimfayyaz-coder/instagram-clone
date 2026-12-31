@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   leftContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexShrink: 0,
+    flexShrink: 1,
     minWidth: ms(40),
     zIndex: 2,
   },

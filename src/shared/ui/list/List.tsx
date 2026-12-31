@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { spacing } from '@/shared/theme';
+import { LIST_CONFIG } from '@/shared/constants';
 import { ListFooter } from './ListFooter';
 
 export interface ListRenderItemInfo<T> {
@@ -23,6 +24,12 @@ export interface ListProps<T> {
   extraData?: unknown;
   onEndReached?: () => void;
   onEndReachedThreshold?: number;
+  // Called near the top, e.g. to load older messages in a chat
+  onStartReached?: () => void;
+  onStartReachedThreshold?: number;
+  // Chat lists: opens at the last row and follows new rows while the user is near the bottom
+  startAtBottom?: boolean;
+  headerComponent?: React.ReactElement | null;
   // Shows a spinner under the last row while the next page loads
   isLoadingMore?: boolean;
   // Shown under the last row when no page is loading (e.g. "all caught up")
@@ -51,6 +58,10 @@ export const List = <T,>({
   extraData,
   onEndReached,
   onEndReachedThreshold,
+  onStartReached,
+  onStartReachedThreshold,
+  startAtBottom = false,
+  headerComponent,
   isLoadingMore,
   footerComponent,
   emptyComponent,
@@ -70,13 +81,20 @@ export const List = <T,>({
     extraData={extraData}
     onEndReached={onEndReached}
     onEndReachedThreshold={onEndReachedThreshold}
+    onStartReached={onStartReached}
+    onStartReachedThreshold={onStartReachedThreshold}
+    ListHeaderComponent={headerComponent}
     ListFooterComponent={
       <ListFooter isLoadingMore={isLoadingMore} style={styles.footer} fallback={footerComponent} />
     }
     ListEmptyComponent={emptyComponent}
     refreshControl={refreshControl}
     initialScrollIndex={initialScrollIndex}
-    maintainVisibleContentPosition={{ disabled: !maintainVisibleContentPosition }}
+    maintainVisibleContentPosition={
+      startAtBottom
+        ? { startRenderingFromBottom: true, autoscrollToBottomThreshold: LIST_CONFIG.BOTTOM_FOLLOW_THRESHOLD }
+        : { disabled: !maintainVisibleContentPosition }
+    }
     contentContainerStyle={contentContainerStyle}
     keyboardShouldPersistTaps={keyboardShouldPersistTaps}
     keyboardDismissMode={keyboardDismissMode}

@@ -206,7 +206,10 @@
     "COMMENT_TOO_LONG": "Comment is too long.",
     "COMMENTS_DISABLED": "Comments are turned off for this post.",
     "CANNOT_MESSAGE_SELF": "You can't message yourself.",
-    "CONVERSATION_NOT_FOUND": "This chat is no longer available."
+    "CONVERSATION_NOT_FOUND": "This chat is no longer available.",
+    "MESSAGE_NOT_FOUND": "This message is no longer available.",
+    "MESSAGE_REQUIRED": "Write a message first.",
+    "MESSAGE_TOO_LONG": "Message is too long."
   },
   "mediaPicker": {
     "profileTitle": "New profile picture",
@@ -332,9 +335,15 @@
     "emptySubtitle": "Send private messages to a friend.",
     "sendMessage": "Send message",
     "inboxLoadFailed": "Couldn't load your chats",
+    "loadFailed": "Couldn't load messages",
+    "placeholder": "Message...",
+    "send": "Send",
+    "seen": "Seen",
+    "notDelivered": "Not delivered. Tap to retry.",
     "activeNow": "Active now",
     "activeAgo": "Active {{time}} ago",
     "you": "You: {{text}}",
-    "previewWithTime": "{{text}} · {{time}}"
+    "previewWithTime": "{{text}} · {{time}}",
+    "viewProfile": "View profile"
   }
 }

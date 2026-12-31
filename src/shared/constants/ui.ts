@@ -145,6 +145,11 @@ export const APP_ICONS = {
   ALERT: 'alert-circle-outline',
 } as const;
 
+export const LIST_CONFIG = {
+  // How close to the bottom (share of the screen) a chat list must be to follow a new row
+  BOTTOM_FOLLOW_THRESHOLD: 0.2,
+} as const;
+
 export type AppIconName = (typeof APP_ICONS)[keyof typeof APP_ICONS];
 
 export const PROFILE_TABS = {
