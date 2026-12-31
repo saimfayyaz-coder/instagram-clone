@@ -57,5 +57,8 @@ export const headerActions = {
   add: (onPress: () => void, options?: HeaderActionOptions) =>
     createHeaderAction(HEADER_ACTION_TYPES.ADD, onPress, options),
 
+  compose: (onPress: () => void, options?: HeaderActionOptions) =>
+    createHeaderAction(HEADER_ACTION_TYPES.COMPOSE, onPress, options),
+
   custom: createHeaderAction,
 };

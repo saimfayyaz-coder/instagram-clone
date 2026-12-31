@@ -6,6 +6,13 @@ export const USER_LIST_CONFIG = {
   SKELETON_ROWS: 8,
 } as const;
 
+export const USER_ACTIVITY_CONFIG = {
+  // Matches the app's heartbeat, so an open app always reads as "Active now"
+  ACTIVE_NOW_MS: 3 * 60 * 1000,
+  // Like Instagram, activity older than a day isn't shown
+  SHOW_FOR_MS: 24 * 60 * 60 * 1000,
+} as const;
+
 export const USER_SEARCH_CONFIG = {
   // Matches the server's limit
   MAX_LENGTH: 30,

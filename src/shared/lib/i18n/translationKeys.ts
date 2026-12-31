@@ -229,6 +229,18 @@ export enum TRANSLATION_KEYS {
   NOTIFICATIONS_EMPTY_SUBTITLE = 'notifications.emptySubtitle',
   NOTIFICATIONS_LOAD_FAILED = 'notifications.loadFailed',
 
+  // Chat
+  CHAT_TITLE = 'chat.title',
+  CHAT_NEW_MESSAGE = 'chat.newMessage',
+  CHAT_EMPTY_TITLE = 'chat.emptyTitle',
+  CHAT_EMPTY_SUBTITLE = 'chat.emptySubtitle',
+  CHAT_SEND_MESSAGE = 'chat.sendMessage',
+  CHAT_INBOX_LOAD_FAILED = 'chat.inboxLoadFailed',
+  CHAT_ACTIVE_NOW = 'chat.activeNow',
+  CHAT_ACTIVE_AGO = 'chat.activeAgo',
+  CHAT_YOU = 'chat.you',
+  CHAT_PREVIEW_WITH_TIME = 'chat.previewWithTime',
+
   // Comments
   COMMENTS_TITLE = 'comments.title',
   COMMENTS_PLACEHOLDER = 'comments.placeholder',
@@ -316,6 +328,8 @@ export enum TRANSLATION_KEYS {
   ERROR_RATE_LIMITED = 'errors.RATE_LIMITED',
   ERROR_CANNOT_FOLLOW_SELF = 'errors.CANNOT_FOLLOW_SELF',
   ERROR_FORBIDDEN = 'errors.FORBIDDEN',
+  ERROR_CANNOT_MESSAGE_SELF = 'errors.CANNOT_MESSAGE_SELF',
+  ERROR_CONVERSATION_NOT_FOUND = 'errors.CONVERSATION_NOT_FOUND',
   ERROR_NETWORK = 'errors.NETWORK_ERROR',
   ERROR_TIMEOUT = 'errors.TIMEOUT_ERROR',
   ERROR_UNKNOWN = 'errors.UNKNOWN',

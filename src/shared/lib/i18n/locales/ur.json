@@ -204,7 +204,9 @@
     "COMMENT_NOT_FOUND": "یہ تبصرہ اب دستیاب نہیں ہے۔",
     "COMMENT_REQUIRED": "پہلے تبصرہ لکھیں۔",
     "COMMENT_TOO_LONG": "تبصرہ بہت طویل ہے۔",
-    "COMMENTS_DISABLED": "اس پوسٹ پر تبصرے بند ہیں۔"
+    "COMMENTS_DISABLED": "اس پوسٹ پر تبصرے بند ہیں۔",
+    "CANNOT_MESSAGE_SELF": "آپ خود کو پیغام نہیں بھیج سکتے۔",
+    "CONVERSATION_NOT_FOUND": "یہ چیٹ اب دستیاب نہیں ہے۔"
   },
   "mediaPicker": {
     "profileTitle": "نئی پروفائل تصویر",
@@ -322,5 +324,17 @@
     "emptyTitle": "آپ کی پوسٹس پر سرگرمی",
     "emptySubtitle": "جب کوئی آپ کی پوسٹس پسند کرے، ان پر تبصرہ کرے یا آپ کو فالو کرے تو وہ یہاں نظر آئے گا۔",
     "loadFailed": "اطلاعات لوڈ نہیں ہو سکیں"
+  },
+  "chat": {
+    "title": "پیغامات",
+    "newMessage": "نیا پیغام",
+    "emptyTitle": "آپ کے پیغامات",
+    "emptySubtitle": "کسی دوست کو نجی پیغامات بھیجیں۔",
+    "sendMessage": "پیغام بھیجیں",
+    "inboxLoadFailed": "آپ کی چیٹس لوڈ نہیں ہو سکیں",
+    "activeNow": "ابھی فعال",
+    "activeAgo": "{{time}} پہلے فعال",
+    "you": "آپ: {{text}}",
+    "previewWithTime": "{{text}} · {{time}}"
   }
 }

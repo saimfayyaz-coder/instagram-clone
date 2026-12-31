@@ -204,7 +204,9 @@
     "COMMENT_NOT_FOUND": "This comment is no longer available.",
     "COMMENT_REQUIRED": "Write a comment first.",
     "COMMENT_TOO_LONG": "Comment is too long.",
-    "COMMENTS_DISABLED": "Comments are turned off for this post."
+    "COMMENTS_DISABLED": "Comments are turned off for this post.",
+    "CANNOT_MESSAGE_SELF": "You can't message yourself.",
+    "CONVERSATION_NOT_FOUND": "This chat is no longer available."
   },
   "mediaPicker": {
     "profileTitle": "New profile picture",
@@ -322,5 +324,17 @@
     "emptyTitle": "Activity on your posts",
     "emptySubtitle": "When someone likes or comments on your posts or follows you, you'll see it here.",
     "loadFailed": "Couldn't load notifications"
+  },
+  "chat": {
+    "title": "Messages",
+    "newMessage": "New message",
+    "emptyTitle": "Your messages",
+    "emptySubtitle": "Send private messages to a friend.",
+    "sendMessage": "Send message",
+    "inboxLoadFailed": "Couldn't load your chats",
+    "activeNow": "Active now",
+    "activeAgo": "Active {{time}} ago",
+    "you": "You: {{text}}",
+    "previewWithTime": "{{text}} · {{time}}"
   }
 }

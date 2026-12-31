@@ -7,6 +7,7 @@ export const HEADER_ACTION_TYPES = {
   CREATE: 'create',
   SETTINGS: 'settings',
   ADD: 'add',
+  COMPOSE: 'compose',
 } as const;
 
 export type HeaderActionType =
@@ -62,5 +63,12 @@ export const HEADER_ACTION_CONFIGS: Record<HeaderActionType, HeaderActionConfig>
     defaultSize: 26,
     accessibilityLabel: 'Add',
     testID: 'header-action-add',
+  },
+  [HEADER_ACTION_TYPES.COMPOSE]: {
+    iconType: 'Ionicons',
+    iconName: 'create-outline',
+    defaultSize: 26,
+    accessibilityLabel: 'New message',
+    testID: TEST_IDS.CHAT.NEW_MESSAGE,
   },
 };

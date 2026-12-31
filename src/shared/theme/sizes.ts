@@ -24,6 +24,10 @@ export const avatarSize = {
 export const sizes = {
   progressBar: moderateScale(2),
   dot: moderateScale(6),
+  // Green "active" dot on an avatar; the small one is for avatars under list size
+  presenceDot: moderateScale(14),
+  presenceDotSm: moderateScale(10),
+  unreadDot: moderateScale(8),
   // Height of a gray text line in skeletons
   skeletonLine: moderateScale(12),
   skeletonIcon: moderateScale(24),

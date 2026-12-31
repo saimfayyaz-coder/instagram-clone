@@ -5,6 +5,7 @@ export const palette = {
   redError: '#ED4956',
   redLike: '#FF3040',
   greenSuccess: '#00BA88',
+  greenOnline: '#78DE45',
   white: '#FFFFFF',
   black: '#000000',
   gray900: '#1C1C1C',
@@ -44,6 +45,8 @@ export const lightColors = {
   error: palette.redError,
   errorSurface: '#FDE8E8',
   success: palette.greenSuccess,
+  // "Active now" dot on avatars
+  online: palette.greenOnline,
   // Text and icons drawn on actionPrimary (primary buttons)
   onPrimary: palette.white,
   divider: '#DBDBDB',
@@ -83,6 +86,7 @@ export const darkColors = {
   error: palette.redError,
   errorSurface: '#2D1215',
   success: palette.greenSuccess,
+  online: palette.greenOnline,
   onPrimary: palette.white,
   divider: '#262626',
   toastBg: palette.gray700,
