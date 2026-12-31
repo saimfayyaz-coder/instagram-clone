@@ -15,5 +15,12 @@ export const openNotificationTarget = (target: NotificationTarget): void => {
       return;
     case NOTIFICATION_TYPES.POST_COMMENT:
       navigationRef.navigate(MAIN_ROUTES.POST_DETAIL, { postId: target.postId, openComments: true });
+      return;
+    case NOTIFICATION_TYPES.DIRECT_MESSAGE:
+      navigationRef.navigate(MAIN_ROUTES.CHAT_CONVERSATION, {
+        conversationId: target.conversationId,
+        userId: target.sender.id,
+        username: target.sender.username,
+      });
   }
 };

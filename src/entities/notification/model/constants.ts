@@ -3,14 +3,20 @@ export const NOTIFICATION_TYPES = {
   POST_LIKE: 'post_like',
   POST_COMMENT: 'post_comment',
   USER_FOLLOW: 'user_follow',
+  // Pushed only; chats have their own inbox
+  DIRECT_MESSAGE: 'direct_message',
 } as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES];
+
+// Types that appear on the notifications screen
+export type SavedNotificationType = Exclude<NotificationType, typeof NOTIFICATION_TYPES.DIRECT_MESSAGE>;
 
 export const NOTIFICATION_CHANNELS = {
   LIKES: 'likes',
   COMMENTS: 'comments',
   FOLLOWS: 'follows',
+  MESSAGES: 'messages',
   GENERAL: 'general',
 } as const;
 

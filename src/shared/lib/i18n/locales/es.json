@@ -327,7 +327,8 @@
     "followed": "comenzó a seguirte.",
     "emptyTitle": "Actividad en tus publicaciones",
     "emptySubtitle": "Cuando alguien indique que le gusta o comente tus publicaciones, o te siga, lo verás aquí.",
-    "loadFailed": "No se pudieron cargar las notificaciones"
+    "loadFailed": "No se pudieron cargar las notificaciones",
+    "channelMessages": "Mensajes"
   },
   "chat": {
     "title": "Mensajes",
@@ -341,6 +342,7 @@
     "send": "Enviar",
     "seen": "Visto",
     "notDelivered": "No entregado. Toca para reintentar.",
+    "typing": "Escribiendo...",
     "activeNow": "Activo ahora",
     "activeAgo": "Activo hace {{time}}",
     "you": "Tú: {{text}}",

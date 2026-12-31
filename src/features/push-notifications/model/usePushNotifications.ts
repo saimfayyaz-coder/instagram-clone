@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import { NOTIFICATION_CHANNELS, refreshNotifications } from '@/entities/notification';
+import { NOTIFICATION_CHANNELS, NOTIFICATION_TYPES, refreshNotifications } from '@/entities/notification';
+import { getOpenConversationId } from '@/entities/conversation';
 import { selectIsAuthenticated, selectIsInitializing } from '@/entities/session';
 import { logger } from '@/shared/lib/monitoring';
 import {
@@ -49,6 +50,14 @@ export const usePushNotifications = () => {
 
     const stopTokenRefresh = onPushTokenRefresh(register);
     const stopForegroundPush = onForegroundPush(message => {
+      const { type, conversationId } = message.data;
+      if (type === NOTIFICATION_TYPES.DIRECT_MESSAGE) {
+        // Like Instagram, no banner for the chat that's already open
+        if (conversationId !== getOpenConversationId()) {
+          displayPush(message, NOTIFICATION_CHANNELS.MESSAGES);
+        }
+        return;
+      }
       displayPush(message, NOTIFICATION_CHANNELS.GENERAL);
       dispatch(refreshNotifications());
     });

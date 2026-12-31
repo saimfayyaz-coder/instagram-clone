@@ -19,6 +19,8 @@ export const parseNotification = (data: Record<string, string>): NotificationTar
         : null;
     case NOTIFICATION_TYPES.USER_FOLLOW:
       return { type: data.type, sender };
+    case NOTIFICATION_TYPES.DIRECT_MESSAGE:
+      return data.conversationId ? { type: data.type, conversationId: data.conversationId, sender } : null;
     default:
       return null;
   }

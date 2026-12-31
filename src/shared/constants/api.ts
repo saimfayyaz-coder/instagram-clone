@@ -95,6 +95,7 @@ export const API_ENDPOINTS = {
     FOLLOWERS: (userId: string) => `/users/${userId}/followers`,
     FOLLOWING: (userId: string) => `/users/${userId}/following`,
     SEARCH: '/users/search',
+    HEARTBEAT: '/users/me/heartbeat',
   },
   POSTS: {
     CREATE: '/posts',
@@ -120,6 +121,10 @@ export const API_ENDPOINTS = {
     REACTION: (conversationId: string, messageId: string) =>
       `/conversations/${conversationId}/messages/${messageId}/reaction`,
     READ: (conversationId: string) => `/conversations/${conversationId}/read`,
+    TYPING: (conversationId: string) => `/conversations/${conversationId}/typing`,
+  },
+  REALTIME: {
+    TOKEN: '/realtime/token',
   },
 } as const;
 

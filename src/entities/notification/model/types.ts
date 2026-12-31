@@ -3,7 +3,7 @@ import {
   NOTIFICATION_ROW_KINDS,
   NOTIFICATION_TYPES,
   NotificationSection,
-  NotificationType,
+  SavedNotificationType,
 } from './constants';
 
 export interface NotificationSender {
@@ -19,7 +19,12 @@ export type NotificationTarget =
       commentId: string;
       sender: NotificationSender;
     }
-  | { type: typeof NOTIFICATION_TYPES.USER_FOLLOW; sender: NotificationSender };
+  | { type: typeof NOTIFICATION_TYPES.USER_FOLLOW; sender: NotificationSender }
+  | {
+      type: typeof NOTIFICATION_TYPES.DIRECT_MESSAGE;
+      conversationId: string;
+      sender: NotificationSender;
+    };
 
 export interface NotificationPost {
   id: string;
@@ -33,7 +38,7 @@ export interface NotificationComment {
 
 export interface AppNotification {
   id: string;
-  type: NotificationType;
+  type: SavedNotificationType;
   isRead: boolean;
   createdAt: string;
   sender: UserSummary;
